@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\Gestoque.Domain\Gestoque.Domain.csproj" />
@@ -7,11 +7,17 @@
 
   <ItemGroup>
     <PackageReference Include="ClosedXML" Version="0.105.1" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.11">
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="8.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.0">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Tabelas nutricionais embutidas (TACO e IBGE). Nome lógico estável: Gestoque.Nutrition.<arquivo> -->
+    <EmbeddedResource Include="Nutrition\Data\*.json;Nutrition\Data\*.csv" LogicalName="Gestoque.Nutrition.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -21,3 +27,4 @@
   </PropertyGroup>
 
 </Project>
+

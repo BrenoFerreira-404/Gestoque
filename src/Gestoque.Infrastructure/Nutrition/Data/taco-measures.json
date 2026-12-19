@@ -1,0 +1,2086 @@
+﻿{
+ "source": "TACO",
+ "note": "Medidas caseiras OFICIAIS do IBGE (Tabela de Medidas Referidas para os Alimentos Consumidos no Brasil, POF 2008-2009) aplicadas ao alimento equivalente da TACO (campo 'ibge'). O peso real varia com marca, tamanho e preparo. Gerado por tools/nutrition/build_taco_measures.py.",
+ "foods": [
+  {
+   "food": "Arroz, tipo 1, cozido",
+   "ibge": "6300101-99 - Arroz (polido, parboilizado)",
+   "measures": [
+    {
+     "name": "colher de café",
+     "grams": 3.1
+    },
+    {
+     "name": "colher de chá",
+     "grams": 6.3
+    },
+    {
+     "name": "colher de sobremesa",
+     "grams": 12.5
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 25
+    },
+    {
+     "name": "garfada",
+     "grams": 25
+    },
+    {
+     "name": "pegador",
+     "grams": 25
+    },
+    {
+     "name": "colher de arroz/servir",
+     "grams": 45
+    },
+    {
+     "name": "prato de sobremesa",
+     "grams": 50
+    },
+    {
+     "name": "escumadeira",
+     "grams": 85
+    },
+    {
+     "name": "caneca",
+     "grams": 100
+    },
+    {
+     "name": "caneco",
+     "grams": 100
+    },
+    {
+     "name": "concha",
+     "grams": 100
+    },
+    {
+     "name": "copo americano",
+     "grams": 100
+    },
+    {
+     "name": "pote",
+     "grams": 100
+    },
+    {
+     "name": "prato raso",
+     "grams": 100
+    },
+    {
+     "name": "tigela",
+     "grams": 100
+    },
+    {
+     "name": "xícara de chá",
+     "grams": 100
+    },
+    {
+     "name": "porção",
+     "grams": 125
+    },
+    {
+     "name": "copo grande",
+     "grams": 200
+    },
+    {
+     "name": "copo médio",
+     "grams": 200
+    },
+    {
+     "name": "prato fundo",
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "food": "Arroz, integral, cozido",
+   "ibge": "6300201-99 - Arroz integral",
+   "measures": [
+    {
+     "name": "colher de chá",
+     "grams": 5
+    },
+    {
+     "name": "colher de sobremesa",
+     "grams": 10
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 20
+    },
+    {
+     "name": "pegador",
+     "grams": 20
+    },
+    {
+     "name": "prato de sobremesa",
+     "grams": 50
+    },
+    {
+     "name": "escumadeira",
+     "grams": 59
+    },
+    {
+     "name": "colher de arroz/servir",
+     "grams": 63
+    },
+    {
+     "name": "caneca",
+     "grams": 100
+    },
+    {
+     "name": "prato raso",
+     "grams": 100
+    },
+    {
+     "name": "concha",
+     "grams": 117
+    },
+    {
+     "name": "porção",
+     "grams": 198
+    },
+    {
+     "name": "prato fundo",
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "food": "Feijão, carioca, cozido",
+   "ibge": "6303102-99 - Feijão (preto, mulatinho, roxo, rosinha, etc.)",
+   "measures": [
+    {
+     "name": "colher de chá",
+     "grams": 4.3
+    },
+    {
+     "name": "colher de sobremesa",
+     "grams": 8.5
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 17
+    },
+    {
+     "name": "pegador",
+     "grams": 17
+    },
+    {
+     "name": "colher de arroz/servir",
+     "grams": 35
+    },
+    {
+     "name": "escumadeira",
+     "grams": 35
+    },
+    {
+     "name": "porção",
+     "grams": 50
+    },
+    {
+     "name": "concha",
+     "grams": 140
+    },
+    {
+     "name": "copo americano",
+     "grams": 140
+    },
+    {
+     "name": "cumbuca",
+     "grams": 140
+    },
+    {
+     "name": "prato de sobremesa",
+     "grams": 140
+    },
+    {
+     "name": "prato raso",
+     "grams": 140
+    },
+    {
+     "name": "tigela",
+     "grams": 140
+    },
+    {
+     "name": "xícara de chá",
+     "grams": 140
+    },
+    {
+     "name": "copo médio",
+     "grams": 280
+    },
+    {
+     "name": "prato fundo",
+     "grams": 280
+    }
+   ]
+  },
+  {
+   "food": "Feijão, preto, cozido",
+   "ibge": "6303102-99 - Feijão (preto, mulatinho, roxo, rosinha, etc.)",
+   "measures": [
+    {
+     "name": "colher de chá",
+     "grams": 4.3
+    },
+    {
+     "name": "colher de sobremesa",
+     "grams": 8.5
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 17
+    },
+    {
+     "name": "pegador",
+     "grams": 17
+    },
+    {
+     "name": "colher de arroz/servir",
+     "grams": 35
+    },
+    {
+     "name": "escumadeira",
+     "grams": 35
+    },
+    {
+     "name": "porção",
+     "grams": 50
+    },
+    {
+     "name": "concha",
+     "grams": 140
+    },
+    {
+     "name": "copo americano",
+     "grams": 140
+    },
+    {
+     "name": "cumbuca",
+     "grams": 140
+    },
+    {
+     "name": "prato de sobremesa",
+     "grams": 140
+    },
+    {
+     "name": "prato raso",
+     "grams": 140
+    },
+    {
+     "name": "tigela",
+     "grams": 140
+    },
+    {
+     "name": "xícara de chá",
+     "grams": 140
+    },
+    {
+     "name": "copo médio",
+     "grams": 280
+    },
+    {
+     "name": "prato fundo",
+     "grams": 280
+    }
+   ]
+  },
+  {
+   "food": "Pão, trigo, francês",
+   "ibge": "8000105-99 - Pão de sal",
+   "measures": [
+    {
+     "name": "rodela",
+     "grams": 16.7
+    },
+    {
+     "name": "banda",
+     "grams": 25
+    },
+    {
+     "name": "fatia",
+     "grams": 25
+    },
+    {
+     "name": "metade",
+     "grams": 25
+    },
+    {
+     "name": "pedaço",
+     "grams": 25
+    },
+    {
+     "name": "porção",
+     "grams": 50
+    },
+    {
+     "name": "unidade",
+     "grams": 50
+    }
+   ]
+  },
+  {
+   "food": "Pão, trigo, forma, integral",
+   "ibge": "8001401-99 - Pão integral",
+   "measures": [
+    {
+     "name": "banda",
+     "grams": 25
+    },
+    {
+     "name": "fatia",
+     "grams": 25
+    }
+   ]
+  },
+  {
+   "food": "Pão, de queijo, assado",
+   "ibge": "8000801-99 - Pão de queijo",
+   "measures": [
+    {
+     "name": "unidade pequena",
+     "grams": 10
+    },
+    {
+     "name": "unidade",
+     "grams": 20
+    },
+    {
+     "name": "porção",
+     "grams": 58
+    }
+   ]
+  },
+  {
+   "food": "Queijo, mozarela",
+   "ibge": "7901801-99 - Queijo muçarela",
+   "measures": [
+    {
+     "name": "fatia",
+     "grams": 20
+    },
+    {
+     "name": "porção",
+     "grams": 45
+    }
+   ]
+  },
+  {
+   "food": "Queijo, prato",
+   "ibge": "7901701-99 - Queijo prato",
+   "measures": [
+    {
+     "name": "fatia",
+     "grams": 15
+    },
+    {
+     "name": "porção",
+     "grams": 30
+    }
+   ]
+  },
+  {
+   "food": "Queijo, minas, frescal",
+   "ibge": "7902001-99 - Queijo de minas",
+   "measures": [
+    {
+     "name": "fatia",
+     "grams": 45
+    },
+    {
+     "name": "porção",
+     "grams": 50
+    }
+   ]
+  },
+  {
+   "food": "Queijo, ricota",
+   "ibge": "7902201-99 - Queijo ricota",
+   "measures": [
+    {
+     "name": "ponta de faca",
+     "grams": 6
+    },
+    {
+     "name": "fatia",
+     "grams": 35
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 44
+    },
+    {
+     "name": "porção",
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "food": "Presunto, sem capa de gordura",
+   "ibge": "8102901-99 - Presunto",
+   "measures": [
+    {
+     "name": "fatia",
+     "grams": 15
+    }
+   ]
+  },
+  {
+   "food": "Presunto, com capa de gordura",
+   "ibge": "8102901-99 - Presunto",
+   "measures": [
+    {
+     "name": "fatia",
+     "grams": 15
+    }
+   ]
+  },
+  {
+   "food": "Mortadela",
+   "ibge": "8102601-99 - Mortadela",
+   "measures": [
+    {
+     "name": "fatia",
+     "grams": 15
+    },
+    {
+     "name": "pedaço",
+     "grams": 15
+    },
+    {
+     "name": "porção",
+     "grams": 62
+    }
+   ]
+  },
+  {
+   "food": "Ovo, de galinha, inteiro, cozido/10minutos",
+   "ibge": "7803301-2 - Ovo de galinha, cozido(a)",
+   "measures": [
+    {
+     "name": "colher de chá",
+     "grams": 3.8
+    },
+    {
+     "name": "rodela",
+     "grams": 10
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 15
+    },
+    {
+     "name": "banda",
+     "grams": 22.5
+    },
+    {
+     "name": "pedaço",
+     "grams": 22.5
+    },
+    {
+     "name": "colher de arroz/servir",
+     "grams": 45
+    },
+    {
+     "name": "unidade",
+     "grams": 45
+    },
+    {
+     "name": "porção",
+     "grams": 90
+    }
+   ]
+  },
+  {
+   "food": "Ovo, de galinha, inteiro, frito",
+   "ibge": "7803301-5 - Ovo de galinha, frito(a)",
+   "measures": [
+    {
+     "name": "fatia",
+     "grams": 10
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 15
+    },
+    {
+     "name": "metade",
+     "grams": 25
+    },
+    {
+     "name": "pedaço",
+     "grams": 25
+    },
+    {
+     "name": "colher de arroz/servir",
+     "grams": 45
+    },
+    {
+     "name": "escumadeira",
+     "grams": 45
+    },
+    {
+     "name": "porção",
+     "grams": 50
+    },
+    {
+     "name": "unidade",
+     "grams": 50
+    }
+   ]
+  },
+  {
+   "food": "Ovo, de galinha, inteiro, cru",
+   "ibge": "7803301-1 - Ovo de galinha, cru(a)",
+   "measures": [
+    {
+     "name": "metade",
+     "grams": 22.5
+    },
+    {
+     "name": "unidade",
+     "grams": 45
+    }
+   ]
+  },
+  {
+   "food": "Ovo, de codorna, inteiro, cru",
+   "ibge": "7803501-1 - Ovo de codorna, cru(a)",
+   "measures": [
+    {
+     "name": "unidade",
+     "grams": 10
+    }
+   ]
+  },
+  {
+   "food": "Leite, de vaca, integral",
+   "ibge": "7900101-99 - Leite de vaca integral",
+   "measures": [
+    {
+     "name": "copo de cafezinho",
+     "grams": 50
+    },
+    {
+     "name": "xícara de café",
+     "grams": 50
+    },
+    {
+     "name": "copo americano",
+     "grams": 150
+    },
+    {
+     "name": "porção",
+     "grams": 182
+    },
+    {
+     "name": "xícara de chá",
+     "grams": 200
+    },
+    {
+     "name": "copo de requeijão",
+     "grams": 240
+    },
+    {
+     "name": "copo médio",
+     "grams": 240
+    },
+    {
+     "name": "prato raso",
+     "grams": 240
+    },
+    {
+     "name": "copo tulipa",
+     "grams": 290
+    },
+    {
+     "name": "caneca",
+     "grams": 300
+    },
+    {
+     "name": "caneco",
+     "grams": 300
+    },
+    {
+     "name": "copo grande",
+     "grams": 300
+    },
+    {
+     "name": "prato fundo",
+     "grams": 300
+    },
+    {
+     "name": "garrafa (500 ml)",
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "food": "Leite, de vaca, desnatado, UHT",
+   "ibge": "7903601-99 - Leite de vaca desnatado",
+   "measures": [
+    {
+     "name": "xícara de café",
+     "grams": 50
+    },
+    {
+     "name": "copo americano",
+     "grams": 150
+    },
+    {
+     "name": "xícara de chá",
+     "grams": 200
+    },
+    {
+     "name": "copo de requeijão",
+     "grams": 240
+    },
+    {
+     "name": "copo médio",
+     "grams": 240
+    },
+    {
+     "name": "porção",
+     "grams": 270
+    },
+    {
+     "name": "copo tulipa",
+     "grams": 290
+    },
+    {
+     "name": "caneca",
+     "grams": 300
+    },
+    {
+     "name": "caneco",
+     "grams": 300
+    },
+    {
+     "name": "copo grande",
+     "grams": 300
+    }
+   ]
+  },
+  {
+   "food": "Iogurte, natural",
+   "ibge": "7901204-99 - Iogurte natural",
+   "measures": [
+    {
+     "name": "colher de sopa",
+     "grams": 15
+    },
+    {
+     "name": "copo americano",
+     "grams": 150
+    },
+    {
+     "name": "garrafa (200 ml)",
+     "grams": 200
+    },
+    {
+     "name": "pote",
+     "grams": 200
+    },
+    {
+     "name": "copo de requeijão",
+     "grams": 240
+    },
+    {
+     "name": "copo médio",
+     "grams": 240
+    },
+    {
+     "name": "copo grande",
+     "grams": 300
+    }
+   ]
+  },
+  {
+   "food": "Iogurte, sabor morango",
+   "ibge": "7901201-99 - Iogurte de qualquer sabor",
+   "measures": [
+    {
+     "name": "colher de sopa",
+     "grams": 15
+    },
+    {
+     "name": "copo de cafezinho",
+     "grams": 50
+    },
+    {
+     "name": "xícara de café",
+     "grams": 50
+    },
+    {
+     "name": "copo americano",
+     "grams": 150
+    },
+    {
+     "name": "porção",
+     "grams": 165
+    },
+    {
+     "name": "garrafa (200 ml)",
+     "grams": 200
+    },
+    {
+     "name": "garrafa (não especificada)",
+     "grams": 200
+    },
+    {
+     "name": "pote",
+     "grams": 200
+    },
+    {
+     "name": "xícara de chá",
+     "grams": 200
+    },
+    {
+     "name": "copo de requeijão",
+     "grams": 240
+    },
+    {
+     "name": "copo médio",
+     "grams": 240
+    },
+    {
+     "name": "garrafa (275 ml)",
+     "grams": 275
+    },
+    {
+     "name": "copo tulipa",
+     "grams": 290
+    },
+    {
+     "name": "caneca",
+     "grams": 300
+    },
+    {
+     "name": "caneco",
+     "grams": 300
+    },
+    {
+     "name": "copo grande",
+     "grams": 300
+    },
+    {
+     "name": "garrafa (300 ml)",
+     "grams": 300
+    },
+    {
+     "name": "garrafa (500 ml)",
+     "grams": 500
+    },
+    {
+     "name": "garrafa (600 ml)",
+     "grams": 600
+    },
+    {
+     "name": "garrafa (1 litro)",
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "food": "Banana, prata, crua",
+   "ibge": "6801101-1 - Banana (ouro, prata, d´água, da terra, etc.), cru(a)",
+   "measures": [
+    {
+     "name": "pedaço",
+     "grams": 16
+    },
+    {
+     "name": "fatia",
+     "grams": 26
+    },
+    {
+     "name": "banda",
+     "grams": 37.5
+    },
+    {
+     "name": "metade",
+     "grams": 37.5
+    },
+    {
+     "name": "unidade pequena",
+     "grams": 56.3
+    },
+    {
+     "name": "unidade",
+     "grams": 75
+    },
+    {
+     "name": "porção",
+     "grams": 86
+    },
+    {
+     "name": "prato de sobremesa",
+     "grams": 170
+    },
+    {
+     "name": "prato raso",
+     "grams": 235
+    },
+    {
+     "name": "prato fundo",
+     "grams": 326
+    }
+   ]
+  },
+  {
+   "food": "Maçã, Fuji, com casca, crua",
+   "ibge": "6803001-99 - Maçã",
+   "measures": [
+    {
+     "name": "fatia",
+     "grams": 37.5
+    },
+    {
+     "name": "pedaço",
+     "grams": 37.5
+    },
+    {
+     "name": "banda",
+     "grams": 75
+    },
+    {
+     "name": "metade",
+     "grams": 75
+    },
+    {
+     "name": "unidade pequena",
+     "grams": 90
+    },
+    {
+     "name": "porção",
+     "grams": 130
+    },
+    {
+     "name": "unidade",
+     "grams": 150
+    }
+   ]
+  },
+  {
+   "food": "Laranja, pêra, crua",
+   "ibge": "6801801-99 - Laranja (pera, seleta, lima, da terra, etc.)",
+   "measures": [
+    {
+     "name": "bago",
+     "grams": 18
+    },
+    {
+     "name": "fatia",
+     "grams": 18
+    },
+    {
+     "name": "gomo",
+     "grams": 18
+    },
+    {
+     "name": "pedaço",
+     "grams": 18
+    },
+    {
+     "name": "rodela",
+     "grams": 18
+    },
+    {
+     "name": "banda",
+     "grams": 90
+    },
+    {
+     "name": "metade",
+     "grams": 90
+    },
+    {
+     "name": "unidade pequena",
+     "grams": 90
+    },
+    {
+     "name": "porção",
+     "grams": 144
+    },
+    {
+     "name": "copo americano",
+     "grams": 150
+    },
+    {
+     "name": "unidade",
+     "grams": 180
+    },
+    {
+     "name": "copo de requeijão",
+     "grams": 240
+    },
+    {
+     "name": "copo médio",
+     "grams": 240
+    },
+    {
+     "name": "copo grande",
+     "grams": 300
+    }
+   ]
+  },
+  {
+   "food": "Laranja, pêra, suco",
+   "ibge": "8500407-99 - Suco de laranja",
+   "measures": [
+    {
+     "name": "xícara de café",
+     "grams": 50
+    },
+    {
+     "name": "copo americano",
+     "grams": 150
+    },
+    {
+     "name": "taça",
+     "grams": 150
+    },
+    {
+     "name": "garrafa (200 ml)",
+     "grams": 200
+    },
+    {
+     "name": "xícara de chá",
+     "grams": 200
+    },
+    {
+     "name": "garrafa (237 ml)",
+     "grams": 237
+    },
+    {
+     "name": "copo de requeijão",
+     "grams": 240
+    },
+    {
+     "name": "copo médio",
+     "grams": 240
+    },
+    {
+     "name": "garrafa (250 ml)",
+     "grams": 250
+    },
+    {
+     "name": "garrafa (275 ml)",
+     "grams": 275
+    },
+    {
+     "name": "copo tulipa",
+     "grams": 290
+    },
+    {
+     "name": "garrafa (290 ml)",
+     "grams": 290
+    },
+    {
+     "name": "caneca",
+     "grams": 300
+    },
+    {
+     "name": "caneco",
+     "grams": 300
+    },
+    {
+     "name": "copo grande",
+     "grams": 300
+    },
+    {
+     "name": "garrafa (350 ml)",
+     "grams": 350
+    },
+    {
+     "name": "lata (350 ml)",
+     "grams": 350
+    },
+    {
+     "name": "garrafa (450 ml)",
+     "grams": 450
+    },
+    {
+     "name": "garrafa (500 ml)",
+     "grams": 500
+    },
+    {
+     "name": "garrafa (600 ml)",
+     "grams": 600
+    },
+    {
+     "name": "garrafa (1 litro)",
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "food": "Mamão, Formosa, cru",
+   "ibge": "6803101-99 - Mamão",
+   "measures": [
+    {
+     "name": "colher de sopa",
+     "grams": 40
+    },
+    {
+     "name": "colher de arroz/servir",
+     "grams": 70
+    },
+    {
+     "name": "pedaço",
+     "grams": 120
+    },
+    {
+     "name": "concha",
+     "grams": 140
+    },
+    {
+     "name": "banda",
+     "grams": 155
+    },
+    {
+     "name": "metade",
+     "grams": 155
+    },
+    {
+     "name": "porção",
+     "grams": 160
+    },
+    {
+     "name": "prato de sobremesa",
+     "grams": 165
+    },
+    {
+     "name": "taça",
+     "grams": 165
+    },
+    {
+     "name": "fatia",
+     "grams": 170
+    },
+    {
+     "name": "rodela",
+     "grams": 170
+    },
+    {
+     "name": "unidade pequena",
+     "grams": 270
+    },
+    {
+     "name": "unidade",
+     "grams": 310
+    }
+   ]
+  },
+  {
+   "food": "Melancia, crua",
+   "ibge": "6803401-99 - Melancia",
+   "measures": [
+    {
+     "name": "copo americano",
+     "grams": 62.5
+    },
+    {
+     "name": "copo médio",
+     "grams": 100
+    },
+    {
+     "name": "copo grande",
+     "grams": 125
+    },
+    {
+     "name": "pedaço",
+     "grams": 150
+    },
+    {
+     "name": "fatia",
+     "grams": 200
+    },
+    {
+     "name": "porção",
+     "grams": 296
+    }
+   ]
+  },
+  {
+   "food": "Melão, cru",
+   "ibge": "6803501-99 - Melão",
+   "measures": [
+    {
+     "name": "pedaço",
+     "grams": 22.5
+    },
+    {
+     "name": "fatia",
+     "grams": 90
+    },
+    {
+     "name": "porção",
+     "grams": 230
+    },
+    {
+     "name": "banda",
+     "grams": 330
+    },
+    {
+     "name": "unidade",
+     "grams": 660
+    }
+   ]
+  },
+  {
+   "food": "Abacaxi, cru",
+   "ibge": "6802601-99 - Abacaxi",
+   "measures": [
+    {
+     "name": "pedaço",
+     "grams": 11
+    },
+    {
+     "name": "fatia",
+     "grams": 75
+    },
+    {
+     "name": "rodela",
+     "grams": 75
+    },
+    {
+     "name": "copo médio",
+     "grams": 100
+    },
+    {
+     "name": "porção",
+     "grams": 130
+    },
+    {
+     "name": "banda",
+     "grams": 375
+    },
+    {
+     "name": "unidade pequena",
+     "grams": 480
+    },
+    {
+     "name": "unidade",
+     "grams": 750
+    }
+   ]
+  },
+  {
+   "food": "Uva, Itália, crua",
+   "ibge": "6803901-99 - Uva",
+   "measures": [
+    {
+     "name": "unidade pequena",
+     "grams": 4
+    },
+    {
+     "name": "bago",
+     "grams": 8
+    },
+    {
+     "name": "gomo",
+     "grams": 8
+    },
+    {
+     "name": "unidade",
+     "grams": 8
+    },
+    {
+     "name": "copo americano",
+     "grams": 70
+    },
+    {
+     "name": "porção",
+     "grams": 99.2
+    },
+    {
+     "name": "copo de requeijão",
+     "grams": 140
+    },
+    {
+     "name": "copo grande",
+     "grams": 140
+    },
+    {
+     "name": "copo médio",
+     "grams": 140
+    },
+    {
+     "name": "copo tulipa",
+     "grams": 140
+    },
+    {
+     "name": "cacho",
+     "grams": 170
+    },
+    {
+     "name": "punhado",
+     "grams": 170
+    }
+   ]
+  },
+  {
+   "food": "Morango, cru",
+   "ibge": "6805201-99 - Morango",
+   "measures": [
+    {
+     "name": "unidade pequena",
+     "grams": 7
+    },
+    {
+     "name": "unidade",
+     "grams": 12
+    },
+    {
+     "name": "copo americano",
+     "grams": 62.5
+    },
+    {
+     "name": "porção",
+     "grams": 120
+    },
+    {
+     "name": "prato de sobremesa",
+     "grams": 120
+    },
+    {
+     "name": "taça",
+     "grams": 120
+    },
+    {
+     "name": "xícara de chá",
+     "grams": 120
+    }
+   ]
+  },
+  {
+   "food": "Kiwi, cru",
+   "ibge": "6807801-99 - Kiwi",
+   "measures": [
+    {
+     "name": "rodela",
+     "grams": 11
+    },
+    {
+     "name": "pedaço",
+     "grams": 23.5
+    },
+    {
+     "name": "unidade pequena",
+     "grams": 57
+    },
+    {
+     "name": "copo americano",
+     "grams": 62.5
+    },
+    {
+     "name": "unidade",
+     "grams": 94
+    },
+    {
+     "name": "copo grande",
+     "grams": 125
+    }
+   ]
+  },
+  {
+   "food": "Alface, crespa, crua",
+   "ibge": "6700101-99 - Alface",
+   "measures": [
+    {
+     "name": "colher de chá",
+     "grams": 2
+    },
+    {
+     "name": "colher de sobremesa",
+     "grams": 4
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 8
+    },
+    {
+     "name": "garfada",
+     "grams": 8
+    },
+    {
+     "name": "pegador",
+     "grams": 8
+    },
+    {
+     "name": "folha",
+     "grams": 10
+    },
+    {
+     "name": "colher de arroz/servir",
+     "grams": 16
+    },
+    {
+     "name": "escumadeira",
+     "grams": 16
+    },
+    {
+     "name": "pires",
+     "grams": 20
+    },
+    {
+     "name": "tigela",
+     "grams": 20
+    },
+    {
+     "name": "porção",
+     "grams": 27
+    },
+    {
+     "name": "prato de sobremesa",
+     "grams": 30
+    },
+    {
+     "name": "concha",
+     "grams": 32
+    },
+    {
+     "name": "prato raso",
+     "grams": 50
+    },
+    {
+     "name": "prato fundo",
+     "grams": 60
+    },
+    {
+     "name": "metade",
+     "grams": 100
+    },
+    {
+     "name": "unidade pequena",
+     "grams": 130
+    },
+    {
+     "name": "maço",
+     "grams": 200
+    },
+    {
+     "name": "unidade",
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "food": "Cenoura, crua",
+   "ibge": "6401201-1 - Cenoura, cru(a)",
+   "measures": [
+    {
+     "name": "fatia",
+     "grams": 5
+    },
+    {
+     "name": "pedaço",
+     "grams": 5
+    },
+    {
+     "name": "rodela",
+     "grams": 5
+    },
+    {
+     "name": "colher de sobremesa",
+     "grams": 6
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 12
+    },
+    {
+     "name": "pegador",
+     "grams": 12
+    },
+    {
+     "name": "porção",
+     "grams": 38
+    },
+    {
+     "name": "colher de arroz/servir",
+     "grams": 40
+    },
+    {
+     "name": "concha",
+     "grams": 48
+    },
+    {
+     "name": "copo americano",
+     "grams": 48
+    },
+    {
+     "name": "escumadeira",
+     "grams": 48
+    },
+    {
+     "name": "prato raso",
+     "grams": 48
+    },
+    {
+     "name": "unidade pequena",
+     "grams": 55
+    },
+    {
+     "name": "banda",
+     "grams": 60
+    },
+    {
+     "name": "copo grande",
+     "grams": 96
+    },
+    {
+     "name": "copo médio",
+     "grams": 96
+    },
+    {
+     "name": "unidade",
+     "grams": 120
+    }
+   ]
+  },
+  {
+   "food": "Manteiga, com sal",
+   "ibge": "7901501-99 - Manteiga com ou sem sal",
+   "measures": [
+    {
+     "name": "colher de café",
+     "grams": 4
+    },
+    {
+     "name": "ponta de faca",
+     "grams": 5
+    },
+    {
+     "name": "colher de chá",
+     "grams": 8
+    },
+    {
+     "name": "porção",
+     "grams": 9.8
+    },
+    {
+     "name": "colher de sobremesa",
+     "grams": 23
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 32
+    },
+    {
+     "name": "fatia",
+     "grams": 32
+    },
+    {
+     "name": "garfada",
+     "grams": 32
+    },
+    {
+     "name": "colher de arroz/servir",
+     "grams": 64
+    },
+    {
+     "name": "copo americano",
+     "grams": 155
+    },
+    {
+     "name": "copo médio",
+     "grams": 155
+    }
+   ]
+  },
+  {
+   "food": "Azeite, de oliva, extra virgem",
+   "ibge": "8400101-99 - Azeite de oliva",
+   "measures": [
+    {
+     "name": "colher de café",
+     "grams": 1
+    },
+    {
+     "name": "colher de chá",
+     "grams": 2
+    },
+    {
+     "name": "colher de sobremesa",
+     "grams": 5
+    },
+    {
+     "name": "porção",
+     "grams": 7.6
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 8
+    },
+    {
+     "name": "colher de arroz/servir",
+     "grams": 16
+    }
+   ]
+  },
+  {
+   "food": "Óleo, de soja",
+   "ibge": "8400301-99 - Óleo de soja",
+   "measures": [
+    {
+     "name": "colher de café",
+     "grams": 1
+    },
+    {
+     "name": "colher de chá",
+     "grams": 2
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 8
+    },
+    {
+     "name": "concha",
+     "grams": 32
+    }
+   ]
+  },
+  {
+   "food": "Açúcar, refinado",
+   "ibge": "6906602-99 - Açúcar",
+   "measures": [
+    {
+     "name": "colher de café",
+     "grams": 2
+    },
+    {
+     "name": "colher de chá",
+     "grams": 5
+    },
+    {
+     "name": "colher de sobremesa",
+     "grams": 16
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 24
+    },
+    {
+     "name": "porção",
+     "grams": 28
+    },
+    {
+     "name": "copo americano",
+     "grams": 160
+    },
+    {
+     "name": "copo médio",
+     "grams": 219
+    }
+   ]
+  },
+  {
+   "food": "Mel, de abelha",
+   "ibge": "6901602-99 - Mel",
+   "measures": [
+    {
+     "name": "colher de café",
+     "grams": 2
+    },
+    {
+     "name": "colher de chá",
+     "grams": 3
+    },
+    {
+     "name": "colher de sobremesa",
+     "grams": 9
+    },
+    {
+     "name": "ponta de faca",
+     "grams": 12.5
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 15
+    },
+    {
+     "name": "colher de arroz/servir",
+     "grams": 30
+    },
+    {
+     "name": "porção",
+     "grams": 37.5
+    },
+    {
+     "name": "xícara de café",
+     "grams": 50
+    },
+    {
+     "name": "prato raso",
+     "grams": 150
+    },
+    {
+     "name": "xícara de chá",
+     "grams": 200
+    },
+    {
+     "name": "copo médio",
+     "grams": 240
+    }
+   ]
+  },
+  {
+   "food": "Café, infusão 10%",
+   "ibge": "8501302-99 - Café",
+   "measures": [
+    {
+     "name": "copo de cafezinho",
+     "grams": 50
+    },
+    {
+     "name": "dose",
+     "grams": 50
+    },
+    {
+     "name": "xícara de café",
+     "grams": 50
+    },
+    {
+     "name": "copo americano",
+     "grams": 150
+    },
+    {
+     "name": "taça",
+     "grams": 150
+    },
+    {
+     "name": "xícara de chá",
+     "grams": 200
+    },
+    {
+     "name": "copo de requeijão",
+     "grams": 240
+    },
+    {
+     "name": "copo médio",
+     "grams": 240
+    },
+    {
+     "name": "copo tulipa",
+     "grams": 290
+    },
+    {
+     "name": "caneca",
+     "grams": 300
+    },
+    {
+     "name": "caneco",
+     "grams": 300
+    },
+    {
+     "name": "copo grande",
+     "grams": 300
+    },
+    {
+     "name": "garrafa (350 ml)",
+     "grams": 350
+    },
+    {
+     "name": "garrafa (400 ml)",
+     "grams": 400
+    },
+    {
+     "name": "garrafa (1 litro)",
+     "grams": 1000
+    },
+    {
+     "name": "garrafa (não especificada)",
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "food": "Aveia, flocos, crua",
+   "ibge": "6500401-99 - Aveia em flocos",
+   "measures": [
+    {
+     "name": "colher de café",
+     "grams": 1
+    },
+    {
+     "name": "colher de chá",
+     "grams": 2
+    },
+    {
+     "name": "colher de sobremesa",
+     "grams": 7
+    },
+    {
+     "name": "colher de sopa",
+     "grams": 15
+    },
+    {
+     "name": "colher de arroz/servir",
+     "grams": 30
+    },
+    {
+     "name": "porção",
+     "grams": 37.5
+    }
+   ]
+  },
+  {
+   "food": "Biscoito, salgado, cream cracker",
+   "ibge": "8002201-99 - Biscoito salgado",
+   "measures": [
+    {
+     "name": "unidade",
+     "grams": 5
+    },
+    {
+     "name": "copo grande",
+     "grams": 17
+    },
+    {
+     "name": "copo tulipa",
+     "grams": 17
+    },
+    {
+     "name": "punhado",
+     "grams": 17
+    },
+    {
+     "name": "prato fundo",
+     "grams": 17
+    },
+    {
+     "name": "tigela",
+     "grams": 17
+    },
+    {
+     "name": "xícara de café",
+     "grams": 17
+    },
+    {
+     "name": "porção",
+     "grams": 32.5
+    },
+    {
+     "name": "pacote",
+     "grams": 200
+    },
+    {
+     "name": "saco",
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "food": "Biscoito, doce, maisena",
+   "ibge": "8002301-99 - Biscoito doce",
+   "measures": [
+    {
+     "name": "unidade",
+     "grams": 5
+    },
+    {
+     "name": "concha",
+     "grams": 17
+    },
+    {
+     "name": "copo grande",
+     "grams": 17
+    },
+    {
+     "name": "copo médio",
+     "grams": 17
+    },
+    {
+     "name": "punhado",
+     "grams": 17
+    },
+    {
+     "name": "pote",
+     "grams": 17
+    },
+    {
+     "name": "prato raso",
+     "grams": 17
+    },
+    {
+     "name": "tigela",
+     "grams": 17
+    },
+    {
+     "name": "xícara de café",
+     "grams": 17
+    },
+    {
+     "name": "xícara de chá",
+     "grams": 17
+    },
+    {
+     "name": "porção",
+     "grams": 35
+    },
+    {
+     "name": "pacote",
+     "grams": 200
+    },
+    {
+     "name": "saco",
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "food": "Refrigerante, tipo cola",
+   "ibge": "8200101-99 - Refrigerante de cola tradicional",
+   "measures": [
+    {
+     "name": "copo de cafezinho",
+     "grams": 50
+    },
+    {
+     "name": "dose",
+     "grams": 50
+    },
+    {
+     "name": "copo americano",
+     "grams": 150
+    },
+    {
+     "name": "taça",
+     "grams": 150
+    },
+    {
+     "name": "unidade pequena",
+     "grams": 150
+    },
+    {
+     "name": "garrafa (200 ml)",
+     "grams": 200
+    },
+    {
+     "name": "xícara de chá",
+     "grams": 200
+    },
+    {
+     "name": "garrafa (237 ml)",
+     "grams": 237
+    },
+    {
+     "name": "copo de requeijão",
+     "grams": 240
+    },
+    {
+     "name": "copo médio",
+     "grams": 240
+    },
+    {
+     "name": "unidade",
+     "grams": 240
+    },
+    {
+     "name": "garrafa (248 ml)",
+     "grams": 248
+    },
+    {
+     "name": "garrafa (250 ml)",
+     "grams": 250
+    },
+    {
+     "name": "lata (250 ml)",
+     "grams": 250
+    },
+    {
+     "name": "garrafa (275 ml)",
+     "grams": 275
+    },
+    {
+     "name": "garrafa (284 ml)",
+     "grams": 284
+    },
+    {
+     "name": "copo tulipa",
+     "grams": 290
+    },
+    {
+     "name": "garrafa (290 ml)",
+     "grams": 290
+    },
+    {
+     "name": "caneca",
+     "grams": 300
+    },
+    {
+     "name": "copo grande",
+     "grams": 300
+    },
+    {
+     "name": "garrafa (300 ml)",
+     "grams": 300
+    },
+    {
+     "name": "garrafa (330 ml)",
+     "grams": 330
+    },
+    {
+     "name": "lata (335 ml)",
+     "grams": 335
+    },
+    {
+     "name": "lata (340 ml)",
+     "grams": 340
+    },
+    {
+     "name": "garrafa (350 ml)",
+     "grams": 350
+    },
+    {
+     "name": "lata (350 ml)",
+     "grams": 350
+    },
+    {
+     "name": "lata (não especificada)",
+     "grams": 350
+    },
+    {
+     "name": "lata (354 ml)",
+     "grams": 354
+    },
+    {
+     "name": "garrafa (500 ml)",
+     "grams": 500
+    },
+    {
+     "name": "garrafa (600 ml)",
+     "grams": 600
+    },
+    {
+     "name": "garrafa (não especificada)",
+     "grams": 600
+    },
+    {
+     "name": "garrafa (650 ml)",
+     "grams": 650
+    },
+    {
+     "name": "garrafa (900 ml)",
+     "grams": 900
+    },
+    {
+     "name": "garrafa (980 ml)",
+     "grams": 980
+    },
+    {
+     "name": "garrafa (1 litro)",
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "food": "Frango, peito, sem pele, grelhado",
+   "ibge": "7800401-3 - Peito de galinha ou frango, grelhado(a)/brasa/churrasco",
+   "measures": [
+    {
+     "name": "espetinho",
+     "grams": 46
+    },
+    {
+     "name": "espeto",
+     "grams": 46
+    },
+    {
+     "name": "bife",
+     "grams": 100
+    },
+    {
+     "name": "filé",
+     "grams": 100
+    },
+    {
+     "name": "porção",
+     "grams": 100
+    },
+    {
+     "name": "fatia",
+     "grams": 180
+    },
+    {
+     "name": "pedaço",
+     "grams": 180
+    },
+    {
+     "name": "peito",
+     "grams": 180
+    },
+    {
+     "name": "unidade",
+     "grams": 180
+    }
+   ]
+  },
+  {
+   "food": "Carne, bovina, patinho, sem gordura, grelhado",
+   "ibge": "7100501-3 - Patinho, grelhado(a)/brasa/churrasco",
+   "measures": [
+    {
+     "name": "fatia",
+     "grams": 35
+    },
+    {
+     "name": "pedaço",
+     "grams": 35
+    },
+    {
+     "name": "bife",
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "food": "Carne, bovina, contra-filé, sem gordura, grelhado",
+   "ibge": "7100201-3 - Contrafilé, grelhado(a)/brasa/churrasco",
+   "measures": [
+    {
+     "name": "pedaço",
+     "grams": 35
+    },
+    {
+     "name": "bife",
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "food": "Hambúrguer, bovino, grelhado",
+   "ibge": "8100502-3 - Hambúrguer de carne bovina, grelhado(a)/brasa/churrasco",
+   "measures": [
+    {
+     "name": "pedaço",
+     "grams": 28
+    },
+    {
+     "name": "unidade",
+     "grams": 56
+    }
+   ]
+  },
+  {
+   "food": "Castanha-do-Brasil, crua",
+   "ibge": "6600701-99 - Castanha-do-pará",
+   "measures": [
+    {
+     "name": "unidade",
+     "grams": 4
+    },
+    {
+     "name": "porção",
+     "grams": 8
+    },
+    {
+     "name": "punhado",
+     "grams": 40
+    }
+   ]
+  }
+ ]
+}

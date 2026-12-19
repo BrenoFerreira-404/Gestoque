@@ -1,0 +1,1226 @@
+﻿@page "/nutricao"
+@implements IDisposable
+@using System.Globalization
+@using Gestoque.Domain.Nutrition
+@inject IMediator Mediator
+@inject TenantSessionState TenantSession
+@inject NotificationService NotificationService
+@inject DialogService DialogService
+
+<PageTitle>Calculadora Nutricional - Gestoque Pro</PageTitle>
+
+<div class="g-page-header">
+    <div>
+        <h2 style="font-weight: 700; color: #1e293b; margin: 0;">Calculadora Nutricional</h2>
+        <p style="color: #64748b; margin: 0; font-size: 0.95rem;">
+            Empresa: <strong style="color: #0284c7;">@TenantSession.SelectedTenantName</strong> |
+            Registre o que foi consumido; o diário é salvo por mês e cada mês começa vazio.
+        </p>
+    </div>
+</div>
+
+@if (loadingTables)
+{
+    <RadzenProgressBar Value="100" ShowValue="false" Mode="ProgressBarMode.Indeterminate" Style="margin-bottom: 1.5rem;" />
+}
+else
+{
+    <!-- 1. TABELA DE REFERÊNCIA -->
+    <div class="nutri-card">
+        <div class="nutri-step"><span>1</span> Escolha a tabela de referência</div>
+        <div class="nutri-tables">
+            @foreach (NutritionTableDto table in tables)
+            {
+                <button type="button"
+                        class="nutri-table-option @(table.Source == selectedSource ? "selected" : "") @(table.IsAvailable ? "" : "unavailable")"
+                        title="@table.FullName"
+                        @onclick="@(() => SelectTableAsync(table.Source))">
+                    <strong>@table.Name</strong>
+                    <small>@(table.IsAvailable ? $"{table.FoodCount} alimentos" : "sem dados carregados")</small>
+                </button>
+            }
+        </div>
+
+        @if (CurrentTable is not null)
+        {
+            <p class="nutri-table-desc"><strong>@CurrentTable.FullName.</strong> @CurrentTable.Description</p>
+
+            @if (!CurrentTable.IsAvailable)
+            {
+                <RadzenAlert AlertStyle="AlertStyle.Warning" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false" Style="margin-top: 0.75rem;">
+                    @CurrentTable.Notice
+                </RadzenAlert>
+            }
+            else if (!string.IsNullOrWhiteSpace(CurrentTable.Notice))
+            {
+                <p class="nutri-note"><RadzenIcon Icon="info" Style="font-size: 1rem; vertical-align: middle;" /> @CurrentTable.Notice</p>
+            }
+
+            @if (CurrentTable.CanImport)
+            {
+                <div class="nutri-import">
+                    <div class="nutri-import-title">
+                        @(CurrentTable.IsAvailable ? "Substituir tabela importada" : "Importar tabela (CSV)")
+                    </div>
+                    <p class="nutri-import-help">
+                        Envie um arquivo CSV com os valores <strong>por 100 g</strong>. Só a coluna <code>nome</code> é obrigatória,
+                        mas informe ao menos <code>kcal</code>, <code>proteina</code>, <code>lipidios</code> e <code>carboidrato</code>.
+                        O arquivo é validado antes de ser salvo: se tiver erro, a tabela atual não é alterada.
+                        <a href="modelo-tabela-nutricional.csv" download>Baixar modelo (CSV)</a>
+                    </p>
+                    <div class="nutri-import-actions">
+                        <InputFile OnChange="@ImportCsvAsync" accept=".csv,.txt,text/csv" disabled="@importing" />
+                        @if (CurrentTable.IsAvailable)
+                        {
+                            <RadzenButton Text="Remover tabela importada" Icon="delete" ButtonStyle="ButtonStyle.Danger"
+                                          Variant="Variant.Outlined" Size="ButtonSize.Small" Click="@RemoveImportedAsync" Disabled="@importing" />
+                        }
+                    </div>
+                    @if (importing)
+                    {
+                        <RadzenProgressBar Value="100" ShowValue="false" Mode="ProgressBarMode.Indeterminate" Style="margin-top: 0.5rem;" />
+                    }
+
+                    @if (importResult is not null)
+                    {
+                        <RadzenAlert AlertStyle="@(importResult.Succeeded ? AlertStyle.Success : AlertStyle.Danger)" Variant="Variant.Flat"
+                                     Shade="Shade.Lighter" AllowClose="true" Close="@(() => importResult = null)" Style="margin-top: 0.75rem;">
+                            @if (importResult.Succeeded)
+                            {
+                                <strong>@importResult.ImportedFoods alimentos importados</strong>
+                                <span> (@importResult.FoodsWithMeasures com medidas caseiras; @importResult.SkippedCount linhas ignoradas; @importResult.WarningCount avisos).</span>
+                            }
+                            else
+                            {
+                                <strong>Importação não realizada.</strong>
+                                <span> @importResult.Error</span>
+                            }
+                        </RadzenAlert>
+
+                        @if (importResult.Skipped.Count > 0)
+                        {
+                            <div class="nutri-issues">
+                                <strong>Linhas ignoradas (@importResult.SkippedCount)</strong>
+                                <ul>
+                                    @foreach (NutritionImportIssueDto issue in importResult.Skipped)
+                                    {
+                                        <li>Linha @issue.Line: @issue.Message</li>
+                                    }
+                                </ul>
+                                @if (importResult.SkippedCount > importResult.Skipped.Count)
+                                {
+                                    <em>... e mais @(importResult.SkippedCount - importResult.Skipped.Count).</em>
+                                }
+                            </div>
+                        }
+
+                        @if (importResult.Warnings.Count > 0)
+                        {
+                            <div class="nutri-issues warning">
+                                <strong>Avisos (@importResult.WarningCount): importado, mas confira</strong>
+                                <ul>
+                                    @foreach (NutritionImportIssueDto issue in importResult.Warnings)
+                                    {
+                                        <li>Linha @issue.Line: @issue.Message</li>
+                                    }
+                                </ul>
+                                @if (importResult.WarningCount > importResult.Warnings.Count)
+                                {
+                                    <em>... e mais @(importResult.WarningCount - importResult.Warnings.Count).</em>
+                                }
+                            </div>
+                        }
+                    }
+                </div>
+            }
+        }
+    </div>
+
+    <!-- 2. ADICIONAR ALIMENTO -->
+    <div class="nutri-card">
+        <div class="nutri-step"><span>2</span> Registre o que você comeu</div>
+
+        <div class="nutri-form">
+            <div class="nutri-field nutri-field-date">
+                <label>Data</label>
+                <RadzenDatePicker TValue="DateTime?" @bind-Value="entryDate" DateFormat="dd/MM/yyyy" Max="@Today.ToDateTime(TimeOnly.MinValue)"
+                                  AllowClear="false" Style="width: 100%;" Disabled="@(!TableAvailable)" />
+            </div>
+
+            <div class="nutri-field">
+                <label>Refeição</label>
+                <RadzenDropDown TValue="MealType" Data="@mealOptions" TextProperty="Label" ValueProperty="Meal"
+                                @bind-Value="selectedMeal" Style="width: 100%;" Disabled="@(!TableAvailable)" />
+            </div>
+
+            <div class="nutri-field nutri-field-food">
+                <label>Alimento</label>
+                <RadzenDropDown TValue="string" Data="@foodOptions" TextProperty="Label" ValueProperty="Id"
+                                AllowFiltering="true" FilterDelay="300" ClearSearchAfterSelection="true" LoadData="@LoadFoodsAsync"
+                                Value="@selectedFoodId" Change="@OnFoodChanged"
+                                Placeholder="Digite para buscar (ex.: queijo, arroz, banana)..."
+                                EmptyText="Nenhum alimento encontrado" Style="width: 100%;"
+                                Disabled="@(!TableAvailable)" />
+            </div>
+
+            <div class="nutri-field nutri-field-qty">
+                <label>Quantidade</label>
+                <RadzenNumeric TValue="decimal?" @bind-Value="quantity" Min="0.01m" Step="0.5"
+                               Style="width: 100%;" Disabled="@(selectedFood is null)" />
+            </div>
+
+            <div class="nutri-field nutri-field-unit">
+                <label>Medida</label>
+                <RadzenDropDown TValue="string" Data="@unitOptions" TextProperty="Label" ValueProperty="Key"
+                                @bind-Value="selectedUnitKey" Style="width: 100%;" Disabled="@(selectedFood is null)" />
+            </div>
+
+            <div class="nutri-field nutri-field-add">
+                <RadzenButton Text="Adicionar" Icon="add" ButtonStyle="ButtonStyle.Primary" Click="@AddEntryAsync"
+                              Disabled="@(selectedFood is null || saving)" Style="width: 100%;" />
+            </div>
+        </div>
+
+        @if (selectedFood is not null)
+        {
+            <p class="nutri-hint">
+                @PreviewText
+                @if (!selectedFood.HasMacronutrientData)
+                {
+                    <span class="nutri-warning-inline">Esta tabela não traz macronutrientes para este alimento.</span>
+                }
+            </p>
+        }
+    </div>
+
+    <!-- 3. DIÁRIO DO MÊS -->
+    <div class="nutri-card">
+        <div class="nutri-step"><span>3</span> Diário do mês</div>
+
+        @if (!TenantSession.SelectedTenantId.HasValue)
+        {
+            <RadzenAlert AlertStyle="AlertStyle.Warning" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false">
+                Selecione uma empresa ativa no topo da página para ver e salvar o diário.
+            </RadzenAlert>
+        }
+        else
+        {
+            <!-- Barra do mês: navegação, resumo e filtros -->
+            <div class="cal-toolbar">
+                <div class="cal-nav">
+                    <RadzenButton Icon="chevron_left" ButtonStyle="ButtonStyle.Secondary" Variant="Variant.Outlined" Size="ButtonSize.Small"
+                                  Title="Mês anterior" Click="@(() => ChangeMonthAsync(-1))" />
+                    <div class="cal-title" data-testid="month-title">@MonthTitle</div>
+                    <RadzenButton Icon="chevron_right" ButtonStyle="ButtonStyle.Secondary" Variant="Variant.Outlined" Size="ButtonSize.Small"
+                                  Title="Próximo mês" Disabled="@(viewYear == Today.Year && viewMonth == Today.Month)"
+                                  Click="@(() => ChangeMonthAsync(1))" />
+                    @if (loadingMonth)
+                    {
+                        <span class="cal-loading">carregando...</span>
+                    }
+                </div>
+                <div class="cal-toolbar-actions">
+                    <RadzenButton Text="Hoje" Icon="today" ButtonStyle="ButtonStyle.Secondary" Variant="Variant.Outlined" Size="ButtonSize.Small"
+                                  Click="@GoToTodayAsync" />
+                    <RadzenButton Text="@(FiltersActive ? $"Filtros ({ActiveFilterCount})" : "Filtros")" Icon="filter_alt"
+                                  ButtonStyle="@(FiltersActive ? ButtonStyle.Primary : ButtonStyle.Secondary)"
+                                  Variant="@(FiltersActive ? Variant.Filled : Variant.Outlined)" Size="ButtonSize.Small"
+                                  Click="@(() => showFilters = !showFilters)" />
+                </div>
+            </div>
+
+            @if (FiltersActive && !showFilters)
+            {
+                <div class="cal-active-filters">
+                    <RadzenIcon Icon="filter_alt" Style="font-size: 1rem;" />
+                    <span>@FiltersSummary</span>
+                    @if (month is not null)
+                    {
+                        <strong>- @month.MatchedEntries de @month.TotalEntries registros</strong>
+                    }
+                    <button type="button" class="cal-link" @onclick="@ClearFiltersAsync">Limpar</button>
+                </div>
+            }
+
+            @if (showFilters)
+            {
+                <div class="nutri-filters">
+                    <div class="nutri-filter-row">
+                        <span class="nutri-filter-label">Refeições</span>
+                        <div class="nutri-chips">
+                            @foreach (MealOption option in mealOptions)
+                            {
+                                <button type="button" class="nutri-chip @(draftMeals.Contains(option.Meal) ? "on" : "")"
+                                        @onclick="@(() => ToggleMeal(option.Meal))">
+                                    <i class="meal-dot meal-@((int)option.Meal)"></i>@option.Label
+                                </button>
+                            }
+                        </div>
+                        <small class="nutri-filter-help">@(draftMeals.Count == 0 ? "Nenhuma marcada = todas as refeições." : "")</small>
+                    </div>
+
+                    <div class="nutri-filter-row nutri-conditions">
+                        <span class="nutri-filter-label">Nutrientes</span>
+                        <div class="nutri-condition-list">
+                            @foreach (ConditionRow condition in draftConditions)
+                            {
+                                <div class="nutri-condition">
+                                    <RadzenDropDown TValue="NutrientKind" Data="@nutrientOptions" TextProperty="Label" ValueProperty="Kind"
+                                                    @bind-Value="condition.Nutrient" Style="width: 160px;" />
+                                    <RadzenDropDown TValue="ComparisonOperator" Data="@operatorOptions" TextProperty="Label" ValueProperty="Operator"
+                                                    @bind-Value="condition.Operator" Style="width: 160px;" />
+                                    <RadzenNumeric TValue="decimal?" @bind-Value="condition.Value" Min="0m" Step="1" Style="width: 110px;"
+                                                   Placeholder="valor" />
+                                    <span class="nutri-unit">@NutrientUnit(condition.Nutrient)</span>
+                                    <RadzenButton Icon="close" ButtonStyle="ButtonStyle.Danger" Variant="Variant.Text" Size="ButtonSize.Small"
+                                                  Title="Remover condição" Click="@(() => draftConditions.Remove(condition))" />
+                                </div>
+                            }
+                            <RadzenButton Text="Adicionar condição" Icon="add" ButtonStyle="ButtonStyle.Secondary" Variant="Variant.Outlined"
+                                          Size="ButtonSize.Small" Click="@AddCondition" />
+                        </div>
+                    </div>
+
+                    @if (draftConditions.Count > 0)
+                    {
+                        <div class="nutri-filter-row">
+                            <span class="nutri-filter-label">Avaliar</span>
+                            <RadzenDropDown TValue="FilterScope" Data="@scopeOptions" TextProperty="Label" ValueProperty="Scope"
+                                            @bind-Value="draftScope" Style="width: 220px;" />
+                            <small class="nutri-filter-help">
+                                @(draftScope == FilterScope.PerEntry
+                                    ? "Mostra os alimentos que, sozinhos, atendem às condições."
+                                    : "Mostra os dias cuja soma atende às condições, com todos os alimentos desses dias.")
+                            </small>
+                        </div>
+                    }
+
+                    <div class="nutri-filter-actions">
+                        <RadzenButton Text="Aplicar filtros" Icon="check" ButtonStyle="ButtonStyle.Primary" Click="@ApplyFiltersAsync" />
+                        <RadzenButton Text="Limpar filtros" Icon="filter_alt_off" ButtonStyle="ButtonStyle.Secondary" Variant="Variant.Outlined" Click="@ClearFiltersAsync"
+                                      Disabled="@(!FiltersActive && !HasDraftChanges)" />
+                        @if (FiltersActive && month is not null)
+                        {
+                            <span class="nutri-filter-result">@month.MatchedEntries de @month.TotalEntries registros do mês</span>
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (month is not null)
+            {
+                @foreach (string warning in month.Warnings)
+                {
+                    <RadzenAlert AlertStyle="AlertStyle.Warning" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false" Style="margin-bottom: 0.75rem;">
+                        @warning
+                    </RadzenAlert>
+                }
+
+                <!-- Resumo do mês -->
+                <div class="cal-stats">
+                    <div class="cal-stat">
+                        <span>Dias com registro</span>
+                        <strong>@month.Days.Count</strong>
+                    </div>
+                    <div class="cal-stat">
+                        <span>Média por dia</span>
+                        <strong>@Fmt(AverageDayKcal, 0) <small>kcal</small></strong>
+                    </div>
+                    <div class="cal-stat">
+                        <span>Maior dia</span>
+                        <strong>@(maxDay is null ? "-" : maxDay.Date.ToString("dd/MM", Br))
+                            @if (maxDay is not null) { <small>@Fmt(maxDay.Nutrients.EnergyKcal, 0) kcal</small> }</strong>
+                    </div>
+                    <div class="cal-stat">
+                        <span>Registros</span>
+                        <strong>@month.MatchedEntries</strong>
+                    </div>
+                </div>
+
+                <!-- Calendário -->
+                <div class="cal-card" data-testid="calendar">
+                    <div class="cal-grid">
+                        @for (int weekday = 0; weekday < Weekdays.Length; weekday++)
+                        {
+                            <div class="cal-weekday @(weekday is 0 or 6 ? "weekend" : "")">@Weekdays[weekday]</div>
+                        }
+
+                        @for (int blank = 0; blank < LeadingBlanks; blank++)
+                        {
+                            <div class="cal-cell blank"></div>
+                        }
+
+                        @for (int day = 1; day <= DaysInViewMonth; day++)
+                        {
+                            DateOnly date = new(viewYear, viewMonth, day);
+                            FoodLogDayDto? summary = month.Days.FirstOrDefault(item => item.Date == date);
+                            bool isSelected = selectedDay == date;
+                            bool isToday = date == Today;
+                            bool isFuture = date > Today;
+                            bool isWeekend = date.DayOfWeek is DayOfWeek.Sunday or DayOfWeek.Saturday;
+
+                            <button type="button" data-date="@date.ToString("yyyy-MM-dd")" disabled="@isFuture"
+                                    title="@DayTitle(date, summary)"
+                                    class="cal-cell @(summary is not null ? "has" : "") @(isSelected ? "selected" : "") @(isToday ? "today" : "") @(isWeekend ? "weekend" : "")"
+                                    @onclick="@(() => SelectDay(date))">
+                                <span class="cal-top">
+                                    <span class="cal-day">@day</span>
+                                    @if (summary is not null)
+                                    {
+                                        <span class="cal-count">@summary.EntryCount</span>
+                                    }
+                                </span>
+                                @if (summary is not null)
+                                {
+                                    <span class="cal-kcal"><strong>@Fmt(summary.Nutrients.EnergyKcal, 0)</strong> kcal</span>
+                                    <span class="cal-prot">Prot. @Fmt(summary.Nutrients.ProteinG, 0) g</span>
+                                    <span class="cal-dots">
+                                        @foreach (MealType meal in MealsOfDay(date))
+                                        {
+                                            <i class="meal-dot meal-@((int)meal)"></i>
+                                        }
+                                    </span>
+                                    <span class="cal-bar"><i style="width: @Css(DayIntensity(summary))%"></i></span>
+                                }
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <div class="cal-legend">
+                    @foreach (MealOption option in mealOptions)
+                    {
+                        <span><i class="meal-dot meal-@((int)option.Meal)"></i>@option.Label</span>
+                    }
+                    <span class="cal-legend-note">A barra mostra as calorias do dia em relação ao maior dia do mês.</span>
+                </div>
+                <p class="nutri-calendar-help">
+                    Clique em um dia para ver só os alimentos dele; clique de novo para voltar ao mês inteiro.
+                    @if (FiltersActive)
+                    {
+                        <span>Os dias em branco não atendem aos filtros ou não têm registros.</span>
+                    }
+                </p>
+                <!-- Totais do período em exibição -->
+                <h4 class="nutri-subtitle" data-testid="period-title">@PeriodTitle</h4>
+
+                @if (viewEntries.Count == 0)
+                {
+                    <div class="nutri-empty">
+                        <RadzenIcon Icon="restaurant" Style="font-size: 2.5rem; color: #94a3b8;" />
+                        <p>
+                            @if (FiltersActive)
+                            {
+                                <span>Nenhum registro atende aos filtros neste período.</span>
+                            }
+                            else if (selectedDay.HasValue)
+                            {
+                                <span>Nenhum alimento registrado neste dia.</span>
+                            }
+                            else
+                            {
+                                <span>Nenhum alimento registrado neste mês. Adicione acima para começar.</span>
+                            }
+                        </p>
+                    </div>
+                }
+                else
+                {
+                    <div class="nutri-totals">
+                        <div class="nutri-total energy"><span>Energia</span><strong>@Fmt(periodTotal.EnergyKcal, 0)</strong><small>kcal</small></div>
+                        <div class="nutri-total protein"><span>Proteínas</span><strong>@Fmt(periodTotal.ProteinG)</strong><small>g</small></div>
+                        <div class="nutri-total carb"><span>Carboidratos</span><strong>@Fmt(periodTotal.CarbohydrateG)</strong><small>g</small></div>
+                        <div class="nutri-total fat"><span>Gorduras</span><strong>@Fmt(periodTotal.FatG)</strong><small>g</small></div>
+                        <div class="nutri-total fiber"><span>Fibras</span><strong>@Fmt(periodTotal.FiberG)</strong><small>g</small></div>
+                        <div class="nutri-total sodium"><span>Sódio</span><strong>@Fmt(periodTotal.SodiumMg, 0)</strong><small>mg</small></div>
+                    </div>
+
+                    @if (periodMacros.ProteinPercent + periodMacros.CarbohydratePercent + periodMacros.FatPercent > 0)
+                    {
+                        <div class="nutri-macros" title="Distribuição das calorias dos macronutrientes (4/4/9 kcal por grama)">
+                            <div class="bar">
+                                <div class="seg protein" style="width: @Css(periodMacros.ProteinPercent)%"></div>
+                                <div class="seg carb" style="width: @Css(periodMacros.CarbohydratePercent)%"></div>
+                                <div class="seg fat" style="width: @Css(periodMacros.FatPercent)%"></div>
+                            </div>
+                            <div class="legend">
+                                <span><i class="dot protein"></i> Proteínas @Fmt(periodMacros.ProteinPercent, 0)%</span>
+                                <span><i class="dot carb"></i> Carboidratos @Fmt(periodMacros.CarbohydratePercent, 0)%</span>
+                                <span><i class="dot fat"></i> Gorduras @Fmt(periodMacros.FatPercent, 0)%</span>
+                            </div>
+                        </div>
+                    }
+
+                    <p class="nutri-secondary">
+                        Gordura saturada <strong>@Fmt(periodTotal.SaturatedFatG) g</strong> ·
+                        Colesterol <strong>@Fmt(periodTotal.CholesterolMg, 0) mg</strong> ·
+                        Cálcio <strong>@Fmt(periodTotal.CalciumMg, 0) mg</strong> ·
+                        Ferro <strong>@Fmt(periodTotal.IronMg) mg</strong> ·
+                        Potássio <strong>@Fmt(periodTotal.PotassiumMg, 0) mg</strong> ·
+                        Vitamina C <strong>@Fmt(periodTotal.VitaminCMg) mg</strong>
+                    </p>
+
+                    <h4 class="nutri-subtitle">Alimentos consumidos</h4>
+                    <div class="g-responsive-grid">
+                        <RadzenDataGrid Data="@viewEntries" TItem="FoodLogEntryDto" AllowSorting="false" AllowPaging="@(viewEntries.Count > 25)" PageSize="25"
+                                        Responsive="true" EmptyText="Nenhum alimento.">
+                            <Columns>
+                                <RadzenDataGridColumn Title="Data" Width="85px">
+                                    <Template Context="entry">@entry.Date.ToString("dd/MM", Br)</Template>
+                                </RadzenDataGridColumn>
+                                <RadzenDataGridColumn Title="Refeição" Width="120px">
+                                    <Template Context="entry">@MealLabel(entry.Meal)</Template>
+                                </RadzenDataGridColumn>
+                                <RadzenDataGridColumn Title="Alimento" Width="230px">
+                                    <Template Context="entry">
+                                        <span style="font-weight: 600; color: #0f172a;">@entry.FoodName</span>
+                                        <small style="color: #94a3b8;"> (@entry.SourceName)</small>
+                                        @if (!entry.HasMacronutrientData)
+                                        {
+                                            <RadzenBadge BadgeStyle="BadgeStyle.Warning" Text="sem macros" IsPill="true" Style="margin-left: 4px; font-size: 0.65rem;" />
+                                        }
+                                    </Template>
+                                </RadzenDataGridColumn>
+                                <RadzenDataGridColumn Title="Quantidade" Width="170px">
+                                    <Template Context="entry">
+                                        <div style="display: flex; align-items: center; gap: 0.4rem;">
+                                            <RadzenNumeric TValue="decimal" Value="@entry.Quantity" Min="0.01m" Step="0.5"
+                                                           Change="@(value => OnQuantityChangedAsync(entry, value))" Style="width: 90px;" />
+                                            <span style="font-size: 0.85rem; color: #475569;">@(entry.MeasureName ?? "g")</span>
+                                        </div>
+                                    </Template>
+                                </RadzenDataGridColumn>
+                                <RadzenDataGridColumn Title="Peso" Width="70px">
+                                    <Template Context="entry"><span style="white-space: nowrap;">@FmtQty(entry.Grams) g</span></Template>
+                                </RadzenDataGridColumn>
+                                <RadzenDataGridColumn Title="kcal" Width="65px"><Template Context="entry">@Fmt(entry.Nutrients.EnergyKcal, 0)</Template></RadzenDataGridColumn>
+                                <RadzenDataGridColumn Title="Prot. (g)" Width="75px"><Template Context="entry">@Fmt(entry.Nutrients.ProteinG)</Template></RadzenDataGridColumn>
+                                <RadzenDataGridColumn Title="Carb. (g)" Width="75px"><Template Context="entry"><strong>@Fmt(entry.Nutrients.CarbohydrateG)</strong></Template></RadzenDataGridColumn>
+                                <RadzenDataGridColumn Title="Gord. (g)" Width="75px"><Template Context="entry">@Fmt(entry.Nutrients.FatG)</Template></RadzenDataGridColumn>
+                                <RadzenDataGridColumn Title="Fibra (g)" Width="75px"><Template Context="entry">@Fmt(entry.Nutrients.FiberG)</Template></RadzenDataGridColumn>
+                                <RadzenDataGridColumn Title="Sódio (mg)" Width="85px"><Template Context="entry">@Fmt(entry.Nutrients.SodiumMg, 0)</Template></RadzenDataGridColumn>
+                                <RadzenDataGridColumn Title="" Width="50px" Sortable="false" Filterable="false">
+                                    <Template Context="entry">
+                                        <RadzenButton Icon="close" ButtonStyle="ButtonStyle.Danger" Variant="Variant.Text" Size="ButtonSize.Small"
+                                                      Title="Remover" Click="@(() => RemoveEntryAsync(entry))" />
+                                    </Template>
+                                </RadzenDataGridColumn>
+                            </Columns>
+                        </RadzenDataGrid>
+                    </div>
+
+                    @if (mealSubtotals.Count > 1)
+                    {
+                        <h4 class="nutri-subtitle">Por refeição</h4>
+                        <div class="g-responsive-grid">
+                            <RadzenDataGrid Data="@mealSubtotals" TItem="MealSubtotalDto" AllowPaging="false" Responsive="true">
+                                <Columns>
+                                    <RadzenDataGridColumn Title="Refeição" Width="160px"><Template Context="meal"><strong>@MealLabel(meal.Meal)</strong></Template></RadzenDataGridColumn>
+                                    <RadzenDataGridColumn Title="kcal" Width="90px"><Template Context="meal">@Fmt(meal.Nutrients.EnergyKcal, 0)</Template></RadzenDataGridColumn>
+                                    <RadzenDataGridColumn Title="Prot. (g)" Width="100px"><Template Context="meal">@Fmt(meal.Nutrients.ProteinG)</Template></RadzenDataGridColumn>
+                                    <RadzenDataGridColumn Title="Carb. (g)" Width="100px"><Template Context="meal">@Fmt(meal.Nutrients.CarbohydrateG)</Template></RadzenDataGridColumn>
+                                    <RadzenDataGridColumn Title="Gord. (g)" Width="100px"><Template Context="meal">@Fmt(meal.Nutrients.FatG)</Template></RadzenDataGridColumn>
+                                    <RadzenDataGridColumn Title="Fibra (g)" Width="100px"><Template Context="meal">@Fmt(meal.Nutrients.FiberG)</Template></RadzenDataGridColumn>
+                                    <RadzenDataGridColumn Title="Sódio (mg)" Width="110px"><Template Context="meal">@Fmt(meal.Nutrients.SodiumMg, 0)</Template></RadzenDataGridColumn>
+                                </Columns>
+                            </RadzenDataGrid>
+                        </div>
+                    }
+
+                    <p class="nutri-disclaimer">
+                        Valores calculados com a tabela escolhida em cada registro (por 100 g) e medidas caseiras de referência;
+                        o peso real varia com marca, tamanho e preparo. Os valores ficam salvos como foram calculados, mesmo que a
+                        tabela seja substituída depois. Resultado informativo, não substitui a orientação de um nutricionista.
+                    </p>
+                }
+            }
+        }
+    </div>
+}
+
+@code {
+    private const string GramsKey = "__g";
+    private const long MaxImportBytes = 10 * 1024 * 1024;
+    private static readonly CultureInfo Br = new("pt-BR");
+    private static readonly string[] Weekdays = { "Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb" };
+
+    // ---- tabelas / busca de alimentos ----
+    private bool loadingTables = true;
+    private List<NutritionTableDto> tables = new();
+    private NutritionSource selectedSource = NutritionSource.Taco;
+
+    private List<FoodOption> foodOptions = new();
+    private List<FoodSummaryDto> foundFoods = new();
+    private string? selectedFoodId;
+    private FoodSummaryDto? selectedFood;
+
+    private List<UnitOption> unitOptions = new();
+    private string selectedUnitKey = GramsKey;
+    private decimal? quantity = 1m;
+    private MealType selectedMeal = MealType.CafeDaManha;
+    private DateTime? entryDate;
+    private bool saving;
+
+    private bool importing;
+    private NutritionImportResultDto? importResult;
+
+    // ---- diário do mês ----
+    private int viewYear;
+    private int viewMonth;
+    private DateOnly? selectedDay;
+    private bool loadingMonth;
+    private FoodLogMonthDto? month;
+    private List<FoodLogEntryDto> viewEntries = new();
+    private List<MealSubtotalDto> mealSubtotals = new();
+    private NutrientTotalsDto periodTotal = EmptyTotals;
+    private MacroDistributionDto periodMacros = new(0m, 0m, 0m);
+
+    // Filtros: "draft" = o que está na tela; "applied" = o que a consulta usa (só muda em "Aplicar").
+    private readonly HashSet<MealType> draftMeals = new();
+    private readonly List<ConditionRow> draftConditions = new();
+    private FilterScope draftScope = FilterScope.PerEntry;
+    private List<MealType> appliedMeals = new();
+    private List<NutrientCondition> appliedConditions = new();
+    private FilterScope appliedScope = FilterScope.PerEntry;
+
+    private bool showFilters;
+    private FoodLogDayDto? maxDay;
+    private Dictionary<DateOnly, List<MealType>> mealsByDay = new();
+
+    private IDisposable? tenantChangedRegistration;
+
+    private static readonly NutrientTotalsDto EmptyTotals = new(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+
+    private static readonly List<MealOption> mealOptions = Enum.GetValues<MealType>()
+        .Select(meal => new MealOption(meal, MealLabel(meal)))
+        .ToList();
+
+    private static readonly List<NutrientOption> nutrientOptions = new()
+    {
+        new(NutrientKind.Protein, "Proteínas"),
+        new(NutrientKind.Carbohydrate, "Carboidratos"),
+        new(NutrientKind.Fat, "Gorduras"),
+        new(NutrientKind.EnergyKcal, "Energia (kcal)"),
+        new(NutrientKind.Fiber, "Fibras"),
+        new(NutrientKind.Sodium, "Sódio"),
+        new(NutrientKind.SaturatedFat, "Gordura saturada"),
+        new(NutrientKind.Cholesterol, "Colesterol"),
+        new(NutrientKind.Calcium, "Cálcio"),
+        new(NutrientKind.Iron, "Ferro"),
+        new(NutrientKind.Potassium, "Potássio"),
+        new(NutrientKind.VitaminC, "Vitamina C")
+    };
+
+    private static readonly List<OperatorOption> operatorOptions = new()
+    {
+        new(ComparisonOperator.GreaterThan, "maior que"),
+        new(ComparisonOperator.GreaterOrEqual, "maior ou igual a"),
+        new(ComparisonOperator.LessThan, "menor que"),
+        new(ComparisonOperator.LessOrEqual, "menor ou igual a")
+    };
+
+    private static readonly List<ScopeOption> scopeOptions = new()
+    {
+        new(FilterScope.PerEntry, "Em cada alimento"),
+        new(FilterScope.PerDay, "No total do dia")
+    };
+
+    private NutritionTableDto? CurrentTable => tables.FirstOrDefault(table => table.Source == selectedSource);
+    private bool TableAvailable => CurrentTable?.IsAvailable ?? false;
+
+    private static DateOnly Today => TodayInBrazil();
+    private bool FiltersActive => appliedMeals.Count > 0 || appliedConditions.Count > 0;
+    private int ActiveFilterCount => appliedMeals.Count + appliedConditions.Count;
+
+    private decimal AverageDayKcal =>
+        month is { Days.Count: > 0 } ? month.Days.Sum(day => day.Nutrients.EnergyKcal) / month.Days.Count : 0m;
+
+    private IEnumerable<MealType> MealsOfDay(DateOnly date) =>
+        mealsByDay.TryGetValue(date, out List<MealType>? meals) ? meals : Enumerable.Empty<MealType>();
+
+    // Largura da barra do dia: calorias relativas ao maior dia do mês (mínimo visível de 8%).
+    private decimal DayIntensity(FoodLogDayDto day)
+    {
+        decimal max = maxDay?.Nutrients.EnergyKcal ?? 0m;
+        return max <= 0m ? 0m : Math.Max(8m, Math.Min(100m, day.Nutrients.EnergyKcal / max * 100m));
+    }
+
+    private static string DayTitle(DateOnly date, FoodLogDayDto? day)
+    {
+        string header = date.ToString("dddd, dd 'de' MMMM", Br);
+        if (day is null)
+            return $"{header} - sem registros";
+
+        return $"{header}: {day.EntryCount} {(day.EntryCount == 1 ? "item" : "itens")}, " +
+               $"{Fmt(day.Nutrients.EnergyKcal, 0)} kcal | Prot. {Fmt(day.Nutrients.ProteinG)} g | " +
+               $"Carb. {Fmt(day.Nutrients.CarbohydrateG)} g | Gord. {Fmt(day.Nutrients.FatG)} g";
+    }
+
+    private string FiltersSummary
+    {
+        get
+        {
+            List<string> parts = new();
+
+            if (appliedMeals.Count > 0)
+                parts.Add(string.Join(", ", appliedMeals.Select(MealLabel)));
+
+            foreach (NutrientCondition condition in appliedConditions)
+            {
+                string label = nutrientOptions.First(option => option.Kind == condition.Nutrient).Label;
+                string symbol = condition.Operator switch
+                {
+                    ComparisonOperator.GreaterThan => ">",
+                    ComparisonOperator.GreaterOrEqual => "≥",
+                    ComparisonOperator.LessThan => "<",
+                    _ => "≤"
+                };
+                parts.Add($"{label} {symbol} {FmtQty(condition.Value)} {NutrientUnit(condition.Nutrient)}");
+            }
+
+            string text = string.Join(" · ", parts);
+            if (appliedConditions.Count > 0)
+                text += appliedScope == FilterScope.PerDay ? " (no total do dia)" : " (em cada alimento)";
+
+            return text;
+        }
+    }
+
+    private bool HasDraftChanges =>
+        draftMeals.Count > 0 || draftConditions.Count > 0 || draftScope != FilterScope.PerEntry;
+
+    private int DaysInViewMonth => DateTime.DaysInMonth(viewYear, viewMonth);
+    private int LeadingBlanks => (int)new DateTime(viewYear, viewMonth, 1).DayOfWeek;
+
+    private string MonthTitle
+    {
+        get
+        {
+            string text = new DateTime(viewYear, viewMonth, 1).ToString("MMMM 'de' yyyy", Br);
+            return char.ToUpper(text[0], Br) + text[1..];
+        }
+    }
+
+    private string PeriodTitle
+    {
+        get
+        {
+            string scope = selectedDay.HasValue
+                ? $"Dia {selectedDay.Value:dd/MM/yyyy}"
+                : $"Mês de {MonthTitle}";
+            return FiltersActive ? $"{scope} - resultado filtrado" : scope;
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        DateOnly today = Today;
+        viewYear = today.Year;
+        viewMonth = today.Month;
+        entryDate = today.ToDateTime(TimeOnly.MinValue);
+
+        tenantChangedRegistration = TenantSession.RegisterOnTenantChanged(() => InvokeAsync(async () =>
+        {
+            selectedDay = null;
+            await LoadMonthAsync();
+            StateHasChanged();
+        }));
+
+        try
+        {
+            tables = await Mediator.Send(new GetNutritionTablesQuery());
+
+            // Começa pela primeira tabela com dados (TACO acompanha o sistema).
+            NutritionTableDto? firstAvailable = tables.FirstOrDefault(table => table.IsAvailable);
+            if (firstAvailable is not null)
+                selectedSource = firstAvailable.Source;
+
+            await ReloadFoodOptionsAsync(null);
+            await LoadMonthAsync();
+        }
+        catch (Exception ex)
+        {
+            NotificationService.Notify(NotificationSeverity.Error, "Erro ao carregar tabelas", ex.Message);
+        }
+        finally
+        {
+            loadingTables = false;
+        }
+    }
+
+    public void Dispose()
+    {
+        tenantChangedRegistration?.Dispose();
+    }
+
+    // ================= Diário =================
+
+    private async Task LoadMonthAsync()
+    {
+        if (!TenantSession.SelectedTenantId.HasValue)
+        {
+            month = null;
+            RebuildView();
+            return;
+        }
+
+        loadingMonth = true;
+        try
+        {
+            month = await Mediator.Send(new GetFoodLogMonthQuery(
+                viewYear, viewMonth, appliedMeals, appliedConditions, appliedScope));
+            RebuildView();
+        }
+        catch (Exception ex)
+        {
+            NotificationService.Notify(NotificationSeverity.Error, "Erro ao carregar o diário", ex.Message);
+        }
+        finally
+        {
+            loadingMonth = false;
+        }
+    }
+
+    // Recalcula o que a tela mostra (mês inteiro ou só o dia clicado) a partir do mês já carregado.
+    private void RebuildView()
+    {
+        maxDay = month?.Days.OrderByDescending(day => day.Nutrients.EnergyKcal).FirstOrDefault();
+        mealsByDay = month is null
+            ? new Dictionary<DateOnly, List<MealType>>()
+            : month.Entries.GroupBy(entry => entry.Date)
+                .ToDictionary(group => group.Key, group => group.Select(entry => entry.Meal).Distinct().OrderBy(meal => meal).ToList());
+
+        if (month is null)
+        {
+            viewEntries = new();
+            mealSubtotals = new();
+            periodTotal = EmptyTotals;
+            periodMacros = new MacroDistributionDto(0m, 0m, 0m);
+            return;
+        }
+
+        viewEntries = selectedDay.HasValue
+            ? month.Entries.Where(entry => entry.Date == selectedDay.Value).ToList()
+            : month.Entries;
+
+        if (selectedDay.HasValue)
+        {
+            FoodLogDayDto? day = month.Days.FirstOrDefault(item => item.Date == selectedDay.Value);
+            periodTotal = day?.Nutrients ?? EmptyTotals;
+            periodMacros = day?.Macros ?? new MacroDistributionDto(0m, 0m, 0m);
+        }
+        else
+        {
+            periodTotal = month.Total;
+            periodMacros = month.Macros;
+        }
+
+        // Somas de valores já arredondados a 2 casas (o arredondamento é feito uma vez, no registro).
+        mealSubtotals = viewEntries
+            .GroupBy(entry => entry.Meal)
+            .OrderBy(group => group.Key)
+            .Select(group => new MealSubtotalDto(group.Key, SumTotals(group.Select(entry => entry.Nutrients))))
+            .ToList();
+    }
+
+    private static NutrientTotalsDto SumTotals(IEnumerable<NutrientTotalsDto> items)
+    {
+        NutrientTotalsDto sum = EmptyTotals;
+        foreach (NutrientTotalsDto item in items)
+        {
+            sum = new NutrientTotalsDto(
+                sum.EnergyKcal + item.EnergyKcal,
+                sum.ProteinG + item.ProteinG,
+                sum.FatG + item.FatG,
+                sum.SaturatedFatG + item.SaturatedFatG,
+                sum.CarbohydrateG + item.CarbohydrateG,
+                sum.FiberG + item.FiberG,
+                sum.SodiumMg + item.SodiumMg,
+                sum.CholesterolMg + item.CholesterolMg,
+                sum.CalciumMg + item.CalciumMg,
+                sum.IronMg + item.IronMg,
+                sum.PotassiumMg + item.PotassiumMg,
+                sum.VitaminCMg + item.VitaminCMg);
+        }
+
+        return sum;
+    }
+
+    private async Task ChangeMonthAsync(int delta)
+    {
+        DateTime target = new DateTime(viewYear, viewMonth, 1).AddMonths(delta);
+        if (target.Year < 2000 || target > new DateTime(Today.Year, Today.Month, 1))
+            return;
+
+        viewYear = target.Year;
+        viewMonth = target.Month;
+        selectedDay = null;
+        await LoadMonthAsync();
+    }
+
+    private async Task GoToTodayAsync()
+    {
+        DateOnly today = Today;
+        viewYear = today.Year;
+        viewMonth = today.Month;
+        selectedDay = today;
+        await LoadMonthAsync();
+    }
+
+    private void SelectDay(DateOnly date)
+    {
+        selectedDay = selectedDay == date ? null : date;
+        RebuildView();
+    }
+
+    // ================= Filtros =================
+
+    private void ToggleMeal(MealType meal)
+    {
+        if (!draftMeals.Remove(meal))
+            draftMeals.Add(meal);
+    }
+
+    private void AddCondition()
+    {
+        draftConditions.Add(new ConditionRow { Nutrient = NutrientKind.Protein, Operator = ComparisonOperator.GreaterThan, Value = null });
+    }
+
+    private async Task ApplyFiltersAsync()
+    {
+        if (draftConditions.Any(condition => condition.Value is null))
+        {
+            NotificationService.Notify(NotificationSeverity.Warning, "Condição incompleta", "Informe o valor de todas as condições de nutriente.");
+            return;
+        }
+
+        appliedMeals = draftMeals.OrderBy(meal => meal).ToList();
+        appliedConditions = draftConditions
+            .Select(condition => new NutrientCondition(condition.Nutrient, condition.Operator, condition.Value!.Value))
+            .ToList();
+        appliedScope = draftConditions.Count > 0 ? draftScope : FilterScope.PerEntry;
+
+        await LoadMonthAsync();
+    }
+
+    private async Task ClearFiltersAsync()
+    {
+        draftMeals.Clear();
+        draftConditions.Clear();
+        draftScope = FilterScope.PerEntry;
+        appliedMeals = new();
+        appliedConditions = new();
+        appliedScope = FilterScope.PerEntry;
+
+        await LoadMonthAsync();
+    }
+
+    // ================= Registros =================
+
+    private async Task AddEntryAsync()
+    {
+        if (selectedFood is null)
+            return;
+
+        if (!TenantSession.SelectedTenantId.HasValue)
+        {
+            NotificationService.Notify(NotificationSeverity.Warning, "Empresa não selecionada", "Selecione uma empresa ativa para salvar o diário.");
+            return;
+        }
+
+        if (quantity is null or <= 0m)
+        {
+            NotificationService.Notify(NotificationSeverity.Warning, "Quantidade inválida", "Informe uma quantidade maior que zero.");
+            return;
+        }
+
+        DateOnly date = DateOnly.FromDateTime(entryDate ?? Today.ToDateTime(TimeOnly.MinValue));
+        if (date > Today)
+        {
+            NotificationService.Notify(NotificationSeverity.Warning, "Data inválida", "Não é possível registrar consumo em data futura.");
+            return;
+        }
+
+        saving = true;
+        try
+        {
+            await Mediator.Send(new AddFoodLogEntryCommand(
+                date,
+                selectedSource,
+                selectedFood.Id,
+                quantity.Value,
+                selectedUnitKey == GramsKey ? null : selectedUnitKey,
+                selectedMeal));
+
+            NotificationService.Notify(NotificationSeverity.Success, "Registrado", $"{selectedFood.Name} em {date:dd/MM/yyyy}.");
+
+            // Mostra o que acabou de ser salvo: vai para o mês/dia do registro.
+            viewYear = date.Year;
+            viewMonth = date.Month;
+            selectedDay = date;
+
+            ResetFoodSelection();
+            await LoadMonthAsync();
+            await ReloadFoodOptionsAsync(null);
+
+            if (FiltersActive && month is not null && month.Days.All(day => day.Date != date))
+            {
+                NotificationService.Notify(NotificationSeverity.Info, "Filtros ativos",
+                    "O registro foi salvo, mas não aparece porque não atende aos filtros atuais.");
+            }
+        }
+        catch (Exception ex)
+        {
+            NotificationService.Notify(NotificationSeverity.Error, "Não foi possível salvar", ex.Message);
+        }
+        finally
+        {
+            saving = false;
+        }
+    }
+
+    private async Task OnQuantityChangedAsync(FoodLogEntryDto entry, decimal value)
+    {
+        if (value <= 0m || value == entry.Quantity)
+            return;
+
+        try
+        {
+            await Mediator.Send(new UpdateFoodLogEntryCommand(entry.Id, value));
+            await LoadMonthAsync();
+        }
+        catch (Exception ex)
+        {
+            NotificationService.Notify(NotificationSeverity.Error, "Não foi possível atualizar", ex.Message);
+        }
+    }
+
+    private async Task RemoveEntryAsync(FoodLogEntryDto entry)
+    {
+        bool? confirmed = await DialogService.Confirm(
+            $"Remover '{entry.FoodName}' de {entry.Date:dd/MM/yyyy} ({MealLabel(entry.Meal)})?", "Remover registro",
+            new ConfirmOptions { OkButtonText = "Sim, remover", CancelButtonText = "Cancelar" });
+
+        if (confirmed != true)
+            return;
+
+        try
+        {
+            await Mediator.Send(new RemoveFoodLogEntryCommand(entry.Id));
+            await LoadMonthAsync();
+        }
+        catch (Exception ex)
+        {
+            NotificationService.Notify(NotificationSeverity.Error, "Não foi possível remover", ex.Message);
+        }
+    }
+
+    // ================= Tabelas e busca =================
+
+    private async Task SelectTableAsync(NutritionSource source)
+    {
+        if (source == selectedSource)
+            return;
+
+        // Cada registro do diário guarda a tabela de origem, então trocar de tabela só muda a busca.
+        selectedSource = source;
+        importResult = null;
+        ResetFoodSelection();
+        await ReloadFoodOptionsAsync(null);
+    }
+
+    private async Task ImportCsvAsync(InputFileChangeEventArgs args)
+    {
+        IBrowserFile file = args.File;
+        NutritionSource source = selectedSource;
+
+        if (file.Size > MaxImportBytes)
+        {
+            importResult = ImportFailure($"O arquivo tem {file.Size / (1024 * 1024)} MB; o limite é {MaxImportBytes / (1024 * 1024)} MB.");
+            return;
+        }
+
+        importing = true;
+        importResult = null;
+
+        try
+        {
+            using MemoryStream buffer = new();
+            await using (Stream stream = file.OpenReadStream(MaxImportBytes))
+            {
+                await stream.CopyToAsync(buffer);
+            }
+
+            importResult = await Mediator.Send(new ImportNutritionTableCommand(source, buffer.ToArray()));
+
+            if (importResult.Succeeded)
+            {
+                ResetFoodSelection();
+                tables = await Mediator.Send(new GetNutritionTablesQuery());
+                await ReloadFoodOptionsAsync(null);
+            }
+        }
+        catch (Exception ex)
+        {
+            importResult = ImportFailure(ex.Message);
+        }
+        finally
+        {
+            importing = false;
+        }
+    }
+
+    private async Task RemoveImportedAsync()
+    {
+        bool? confirmed = await DialogService.Confirm(
+            $"Remover a tabela {CurrentTable?.Name} importada? O diário já registrado com ela é mantido. Você poderá importar outro arquivo depois.",
+            "Remover tabela",
+            new ConfirmOptions { OkButtonText = "Sim, remover", CancelButtonText = "Cancelar" });
+
+        if (confirmed != true)
+            return;
+
+        await Mediator.Send(new RemoveNutritionTableCommand(selectedSource));
+        importResult = null;
+        ResetFoodSelection();
+        tables = await Mediator.Send(new GetNutritionTablesQuery());
+        await ReloadFoodOptionsAsync(null);
+    }
+
+    private static NutritionImportResultDto ImportFailure(string error) =>
+        new(false, 0, 0, 0, 0, 0, new List<NutritionImportIssueDto>(), new List<NutritionImportIssueDto>(), error);
+
+    private async Task LoadFoodsAsync(LoadDataArgs args)
+    {
+        await ReloadFoodOptionsAsync(args.Filter);
+    }
+
+    private async Task ReloadFoodOptionsAsync(string? term)
+    {
+        if (!TableAvailable)
+        {
+            foundFoods = new();
+            foodOptions = new();
+            return;
+        }
+
+        List<FoodSummaryDto> found = await Mediator.Send(new SearchFoodsQuery(selectedSource, term, 30));
+
+        // Mantém o item selecionado na lista para o dropdown continuar exibindo seu nome.
+        if (selectedFood is not null && found.All(food => food.Id != selectedFood.Id))
+            found.Insert(0, selectedFood);
+
+        foundFoods = found;
+        foodOptions = found.Select(food => new FoodOption(food.Id, FoodLabel(food))).ToList();
+    }
+
+    private void OnFoodChanged(object? value)
+    {
+        selectedFoodId = value as string;
+        selectedFood = foundFoods.FirstOrDefault(food => food.Id == selectedFoodId);
+
+        unitOptions = new List<UnitOption> { new(GramsKey, "gramas (g)") };
+        if (selectedFood is not null)
+        {
+            unitOptions.AddRange(selectedFood.Measures.Select(measure =>
+                new UnitOption(measure.Name, $"{measure.Name} (~{FmtQty(measure.Grams)} g)")));
+        }
+
+        // Prefere a medida caseira (ex.: "fatia") quando existir; senão, 100 g.
+        bool hasMeasure = selectedFood?.Measures.Count > 0;
+        selectedUnitKey = hasMeasure ? selectedFood!.Measures[0].Name : GramsKey;
+        quantity = hasMeasure ? 1m : 100m;
+    }
+
+    private void ResetFoodSelection()
+    {
+        selectedFoodId = null;
+        selectedFood = null;
+        unitOptions = new();
+        selectedUnitKey = GramsKey;
+        quantity = 1m;
+    }
+
+    private string PreviewText
+    {
+        get
+        {
+            if (selectedFood is null || quantity is null or <= 0m)
+                return string.Empty;
+
+            if (selectedUnitKey == GramsKey)
+                return $"{FmtQty(quantity.Value)} g de {selectedFood.Name}.";
+
+            HouseholdMeasureDto? measure = selectedFood.Measures.FirstOrDefault(item => item.Name == selectedUnitKey);
+            return measure is null
+                ? string.Empty
+                : $"{FmtQty(quantity.Value)} × {measure.Name} ≈ {FmtQty(quantity.Value * measure.Grams)} g de {selectedFood.Name}.";
+        }
+    }
+
+    // ================= Utilitários =================
+
+    // "Hoje" no fuso de Brasília: o servidor (Docker) roda em UTC e viraria o dia 3 h antes.
+    private static DateOnly TodayInBrazil()
+    {
+        DateTime utcNow = DateTime.UtcNow;
+        try
+        {
+            TimeZoneInfo zone = TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo");
+            return DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(utcNow, zone));
+        }
+        catch (Exception ex) when (ex is TimeZoneNotFoundException or InvalidTimeZoneException)
+        {
+            return DateOnly.FromDateTime(utcNow.AddHours(-3));
+        }
+    }
+
+    private static string NutrientUnit(NutrientKind kind) => kind switch
+    {
+        NutrientKind.EnergyKcal => "kcal",
+        NutrientKind.Sodium or NutrientKind.Cholesterol or NutrientKind.Calcium or NutrientKind.Iron
+            or NutrientKind.Potassium or NutrientKind.VitaminC => "mg",
+        _ => "g"
+    };
+
+    private static string FoodLabel(FoodSummaryDto food)
+    {
+        return food.HasMacronutrientData ? food.Name : $"{food.Name} (sem macros na tabela)";
+    }
+
+    private static string MealLabel(MealType meal) => meal switch
+    {
+        MealType.CafeDaManha => "Café da manhã",
+        MealType.LancheDaManha => "Lanche da manhã",
+        MealType.Almoco => "Almoço",
+        MealType.LancheDaTarde => "Lanche da tarde",
+        MealType.Jantar => "Jantar",
+        MealType.Ceia => "Ceia",
+        _ => meal.ToString()
+    };
+
+    private static string Fmt(decimal value, int decimals = 1) =>
+        value.ToString("N" + decimals, Br);
+
+    // Quantidades e pesos: sem zeros à direita (3 em vez de 3,0).
+    private static string FmtQty(decimal value) =>
+        value.ToString("0.##", Br);
+
+    // Largura CSS sempre com ponto decimal, independente da cultura.
+    private static string Css(decimal value) =>
+        value.ToString("0.##", CultureInfo.InvariantCulture);
+
+    private sealed record FoodOption(string Id, string Label);
+    private sealed record UnitOption(string Key, string Label);
+    private sealed record MealOption(MealType Meal, string Label);
+    private sealed record NutrientOption(NutrientKind Kind, string Label);
+    private sealed record OperatorOption(ComparisonOperator Operator, string Label);
+    private sealed record ScopeOption(FilterScope Scope, string Label);
+
+    private sealed class ConditionRow
+    {
+        public NutrientKind Nutrient { get; set; }
+        public ComparisonOperator Operator { get; set; }
+        public decimal? Value { get; set; }
+    }
+}

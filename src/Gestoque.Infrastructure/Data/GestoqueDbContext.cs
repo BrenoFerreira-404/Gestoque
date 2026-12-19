@@ -1,6 +1,7 @@
 using Gestoque.Application.Common.Interfaces;
 using Gestoque.Domain.Common;
 using Gestoque.Domain.Entities;
+using Gestoque.Domain.Nutrition;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 
@@ -25,10 +26,20 @@ public class GestoqueDbContext : DbContext, IGestoqueDbContext
     public DbSet<Supplier> Suppliers => Set<Supplier>();
     public DbSet<Donation> Donations => Set<Donation>();
     public DbSet<DonationItem> DonationItems => Set<DonationItem>();
+    public DbSet<FoodLogEntry> FoodLogEntries => Set<FoodLogEntry>();
+
+    // TODO(auth): implementação explícita só para o contrato compilar. A entidade User ainda NAO faz parte
+    // do modelo EF (sem migration). Ao implementar o login (ver Gestoque/02-Tarefas/Plano-Login), troque por
+    // `public DbSet<User> Users => Set<User>();` e gere a migration correspondente.
+    DbSet<User> IGestoqueDbContext.Users => Set<User>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        // O EF descobre a propriedade explícita IGestoqueDbContext.Users por reflexão e incluiria User no
+        // modelo, gerando "pending model changes" (sem migration). Mantém fora até o login ser implementado.
+        modelBuilder.Ignore<User>();
 
         // Configure Multi-Tenant Global Query Filters
         modelBuilder.Entity<Category>().HasQueryFilter(e => !_currentTenantService.TenantId.HasValue || e.TenantId == _currentTenantService.TenantId);
@@ -38,6 +49,7 @@ public class GestoqueDbContext : DbContext, IGestoqueDbContext
         modelBuilder.Entity<Supplier>().HasQueryFilter(e => !_currentTenantService.TenantId.HasValue || e.TenantId == _currentTenantService.TenantId);
         modelBuilder.Entity<Donation>().HasQueryFilter(e => !_currentTenantService.TenantId.HasValue || e.TenantId == _currentTenantService.TenantId);
         modelBuilder.Entity<DonationItem>().HasQueryFilter(e => !_currentTenantService.TenantId.HasValue || e.TenantId == _currentTenantService.TenantId);
+        modelBuilder.Entity<FoodLogEntry>().HasQueryFilter(e => !_currentTenantService.TenantId.HasValue || e.TenantId == _currentTenantService.TenantId);
 
         // Precision configuration for decimals
         foreach (var property in modelBuilder.Model.GetEntityTypes()
@@ -47,6 +59,15 @@ public class GestoqueDbContext : DbContext, IGestoqueDbContext
             property.SetPrecision(18);
             property.SetScale(2);
         }
+
+        // Diário alimentar: consultas são sempre por tenant + mês.
+        modelBuilder.Entity<FoodLogEntry>(entity =>
+        {
+            entity.Property(e => e.FoodId).HasMaxLength(100).IsRequired();
+            entity.Property(e => e.FoodName).HasMaxLength(300).IsRequired();
+            entity.Property(e => e.MeasureName).HasMaxLength(100);
+            entity.HasIndex(e => new { e.TenantId, e.Date });
+        });
 
         // Relationships
         modelBuilder.Entity<Product>()

@@ -21,6 +21,9 @@ updated: '2026-09-20'
 ### Visao Geral
 - `/` — Dashboard / painel de controle (`Home.razor`)
 
+### Nutricao
+- `/nutricao` — Calculadora nutricional (TACO, IBGE, Tucunduva, Dietbox, TBCA). Ver [[01-Projeto/Calculadora-Nutricional]]
+
 ### Estoque
 - `/estoque` — Posicao do estoque
 - `/entradas` — Entrada de mercadoria

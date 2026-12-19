@@ -1,0 +1,722 @@
+﻿/* Calculadora Nutricional - estilos escopados da página.
+   Usa as variáveis do tema Gestoque/Radzen (--rz-*) para seguir o padrão visual do restante do sistema. */
+
+.nutri-card {
+    background: var(--rz-base-background-color, #fff);
+    border-radius: var(--rz-border-radius, 10px);
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--rz-card-shadow, 0 2px 4px rgba(15, 23, 42, 0.08));
+}
+
+.nutri-step {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1rem;
+}
+
+.nutri-step span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--rz-primary);
+    color: var(--rz-on-primary, #fff);
+    font-size: 0.82rem;
+}
+
+/* ------------------------------------------------------------------ Seletor de tabelas */
+.nutri-tables {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.nutri-table-option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 140px;
+    padding: 0.6rem 0.9rem;
+    border: 2px solid #e2e8f0;
+    border-radius: var(--rz-border-radius, 10px);
+    background: white;
+    color: #0f172a;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.nutri-table-option:hover {
+    border-color: var(--rz-primary-light);
+}
+
+.nutri-table-option.selected {
+    border-color: var(--rz-primary);
+    background: var(--rz-primary-lighter);
+}
+
+.nutri-table-option.unavailable {
+    background: #f8fafc;
+    color: #64748b;
+}
+
+.nutri-table-option small {
+    color: #64748b;
+    font-size: 0.75rem;
+}
+
+.nutri-table-desc,
+.nutri-note {
+    margin: 0.75rem 0 0 0;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+/* ------------------------------------------------------------------ Formulário de registro */
+.nutri-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-end;
+}
+
+.nutri-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1 1 140px;
+    min-width: 130px;
+}
+
+.nutri-field label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.nutri-field-date { flex: 0 1 160px; }
+.nutri-field-food { flex: 3 1 260px; }
+.nutri-field-qty { flex: 0 1 120px; }
+.nutri-field-unit { flex: 1 1 200px; min-width: 170px; }
+.nutri-field-add { flex: 0 0 140px; min-width: 120px; }
+
+.nutri-hint {
+    margin: 0.75rem 0 0 0;
+    font-size: 0.85rem;
+    color: var(--rz-primary-dark);
+}
+
+.nutri-warning-inline {
+    margin-left: 0.5rem;
+    color: var(--rz-warning);
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ Importação de CSV */
+.nutri-import {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border: 1px dashed #94a3b8;
+    border-radius: var(--rz-border-radius, 10px);
+    background: #f8fafc;
+}
+
+.nutri-import-title {
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.25rem;
+}
+
+.nutri-import-help {
+    margin: 0 0 0.6rem 0;
+    font-size: 0.82rem;
+    color: #475569;
+}
+
+.nutri-import-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.nutri-issues {
+    margin-top: 0.5rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 6px;
+    background: #fef2f2;
+    font-size: 0.8rem;
+    color: #7f1d1d;
+}
+
+.nutri-issues.warning {
+    background: #fffbeb;
+    color: #78350f;
+}
+
+.nutri-issues ul {
+    margin: 0.3rem 0 0 1.1rem;
+    padding: 0;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+/* ------------------------------------------------------------------ Cores das refeições (calendário, filtros, legenda) */
+.meal-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+    background: #94a3b8;
+}
+
+.cal-dots .meal-dot {
+    margin-right: 0;
+}
+
+.meal-1 { background: #f59e0b; } /* Café da manhã   */
+.meal-2 { background: #84cc16; } /* Lanche da manhã */
+.meal-3 { background: #0d9488; } /* Almoço          */
+.meal-4 { background: #0ea5e9; } /* Lanche da tarde */
+.meal-5 { background: #6366f1; } /* Jantar          */
+.meal-6 { background: #a855f7; } /* Ceia            */
+
+/* ------------------------------------------------------------------ Barra do mês */
+.cal-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+}
+
+.cal-nav,
+.cal-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cal-title {
+    min-width: 200px;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.cal-loading {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.cal-active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.8rem;
+    border-radius: var(--rz-border-radius, 10px);
+    background: var(--rz-primary-lighter);
+    color: var(--rz-primary-darker);
+    font-size: 0.85rem;
+}
+
+.cal-link {
+    margin-left: auto;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--rz-primary-dark);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ Filtros */
+.nutri-filters {
+    margin-bottom: 1rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--rz-border-radius, 10px);
+    background: #f8fafc;
+}
+
+.nutri-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+}
+
+.nutri-filter-label {
+    flex: 0 0 90px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.nutri-filter-help {
+    color: #64748b;
+    font-size: 0.78rem;
+}
+
+.nutri-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.nutri-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: white;
+    color: #334155;
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.nutri-chip:hover {
+    border-color: var(--rz-primary-light);
+}
+
+.nutri-chip.on {
+    border-color: var(--rz-primary);
+    background: var(--rz-primary-lighter);
+    color: var(--rz-primary-darker);
+    font-weight: 600;
+}
+
+.nutri-conditions {
+    align-items: flex-start;
+}
+
+.nutri-condition-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+}
+
+.nutri-condition {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.nutri-unit {
+    min-width: 30px;
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+.nutri-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.3rem;
+}
+
+.nutri-filter-result {
+    font-size: 0.85rem;
+    color: var(--rz-primary-dark);
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ Resumo do mês */
+.cal-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.cal-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--rz-border-radius, 10px);
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.cal-stat span {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.cal-stat strong {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.cal-stat small {
+    margin-left: 6px;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #64748b;
+}
+
+/* ------------------------------------------------------------------ Calendário */
+.cal-card {
+    padding: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--rz-border-radius, 10px);
+    background: white;
+}
+
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.cal-weekday {
+    padding: 4px 0 6px 0;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.cal-weekday.weekend {
+    color: #94a3b8;
+}
+
+.cal-cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 104px;
+    padding: 6px 8px 8px 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: white;
+    color: #0f172a;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.cal-cell.blank {
+    border: none;
+    background: transparent;
+    cursor: default;
+    min-height: 0;
+}
+
+.cal-cell.weekend:not(.has) {
+    background: #f8fafc;
+}
+
+.cal-cell:not(.blank):not(:disabled):hover {
+    border-color: var(--rz-primary-light);
+    box-shadow: 0 2px 6px rgba(13, 148, 136, 0.18);
+}
+
+.cal-cell:disabled {
+    background: #f1f5f9;
+    color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.cal-cell.has {
+    background: var(--rz-primary-lighter);
+    border-color: rgba(13, 148, 136, 0.35);
+}
+
+.cal-cell.selected {
+    border: 2px solid var(--rz-primary);
+    padding: 5px 7px 7px 7px;
+    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
+}
+
+.cal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cal-day {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 4px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.cal-cell.today .cal-day {
+    background: var(--rz-primary);
+    color: var(--rz-on-primary, #fff);
+}
+
+.cal-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: white;
+    border: 1px solid rgba(13, 148, 136, 0.4);
+    color: var(--rz-primary-dark);
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.cal-kcal {
+    margin-top: 2px;
+    font-size: 0.74rem;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.cal-kcal strong {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.cal-prot {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--rz-danger);
+}
+
+.cal-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: auto;
+    min-height: 8px;
+}
+
+.cal-bar {
+    display: block;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(13, 148, 136, 0.18);
+    overflow: hidden;
+}
+
+.cal-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--rz-primary);
+}
+
+.cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    margin-top: 0.7rem;
+    font-size: 0.78rem;
+    color: #475569;
+}
+
+.cal-legend .meal-dot {
+    margin-right: 4px;
+}
+
+.cal-legend-note {
+    margin-left: auto;
+    color: #64748b;
+}
+
+.nutri-calendar-help {
+    margin: 0.4rem 0 0 0;
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+/* ------------------------------------------------------------------ Totais (mesmo padrão dos cartões do painel) */
+.nutri-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 0;
+    color: #64748b;
+    text-align: center;
+}
+
+.nutri-totals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.nutri-total {
+    display: flex;
+    flex-direction: column;
+    padding: 0.8rem 1rem;
+    border-radius: var(--rz-border-radius, 10px);
+    border-left: 4px solid #94a3b8;
+    background: var(--rz-base-background-color, #fff);
+    box-shadow: var(--rz-card-shadow, 0 2px 4px rgba(15, 23, 42, 0.08));
+}
+
+.nutri-total span {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.nutri-total strong {
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.nutri-total small {
+    color: #64748b;
+}
+
+.nutri-total.energy { border-left-color: var(--rz-warning); }
+.nutri-total.energy strong { color: var(--rz-warning); }
+.nutri-total.protein { border-left-color: var(--rz-danger); }
+.nutri-total.protein strong { color: var(--rz-danger); }
+.nutri-total.carb { border-left-color: #eab308; }
+.nutri-total.carb strong { color: #ca8a04; }
+.nutri-total.fat { border-left-color: #8b5cf6; }
+.nutri-total.fat strong { color: #7c3aed; }
+.nutri-total.fiber { border-left-color: var(--rz-success); }
+.nutri-total.fiber strong { color: var(--rz-success); }
+.nutri-total.sodium { border-left-color: var(--rz-info); }
+.nutri-total.sodium strong { color: var(--rz-info); }
+
+.nutri-macros {
+    margin-bottom: 1rem;
+}
+
+.nutri-macros .bar {
+    display: flex;
+    height: 14px;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+.nutri-macros .seg.protein, .nutri-macros .dot.protein { background: var(--rz-danger); }
+.nutri-macros .seg.carb, .nutri-macros .dot.carb { background: #eab308; }
+.nutri-macros .seg.fat, .nutri-macros .dot.fat { background: #8b5cf6; }
+
+.nutri-macros .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    color: #334155;
+}
+
+.nutri-macros .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.nutri-secondary {
+    margin: 0 0 1rem 0;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.nutri-subtitle {
+    margin: 1.25rem 0 0.5rem 0;
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 1rem;
+}
+
+.nutri-disclaimer {
+    margin: 1.25rem 0 0 0;
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+/* ------------------------------------------------------------------ Telas pequenas */
+@media (max-width: 760px) {
+    .cal-grid {
+        gap: 3px;
+    }
+
+    .cal-cell {
+        min-height: 64px;
+        padding: 3px 4px;
+    }
+
+    .cal-cell.selected {
+        padding: 2px 3px;
+    }
+
+    .cal-prot,
+    .cal-count,
+    .cal-kcal small {
+        display: none;
+    }
+
+    .cal-kcal strong {
+        font-size: 0.8rem;
+    }
+
+    .cal-kcal {
+        font-size: 0;
+    }
+
+    .cal-kcal strong {
+        font-size: 0.8rem;
+    }
+
+    .cal-title {
+        min-width: 0;
+        font-size: 1.1rem;
+    }
+
+    .cal-legend-note {
+        margin-left: 0;
+        flex-basis: 100%;
+    }
+}

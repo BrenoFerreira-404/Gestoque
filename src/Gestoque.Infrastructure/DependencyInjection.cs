@@ -1,5 +1,6 @@
 using Gestoque.Application.Common.Interfaces;
 using Gestoque.Infrastructure.Data;
+using Gestoque.Infrastructure.Nutrition;
 using Gestoque.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -28,6 +29,17 @@ public static class DependencyInjection
 
         services.AddTransient<IGestoqueDbContext>(sp => sp.GetRequiredService<GestoqueDbContext>());
         services.AddScoped<ExcelImporterService>();
+
+        // Serviços de autenticação exigidos pelos handlers de Auth (validação de DI em Development).
+        services.AddScoped<ICurrentUserService, CurrentUserService>();
+        services.AddSingleton<IPasswordHasherService, PasswordHasherService>();
+
+        // Catálogo nutricional: dados de referência globais, somente leitura, carregados uma vez.
+        services.AddSingleton(new NutritionCatalogOptions
+        {
+            ExternalTablesPath = configuration["Nutrition:ExternalTablesPath"]
+        });
+        services.AddSingleton<INutritionCatalog, NutritionCatalog>();
 
         return services;
     }
